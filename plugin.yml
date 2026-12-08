@@ -1,0 +1,61 @@
+name: Professions
+version: 1.0.0
+main: com.server.professions.ProfessionPlugin
+api-version: '1.21'
+softdepend: [PlaceholderAPI, LuckPerms]
+commands:
+  profesijos:
+    description: Atidaro profesijų meniu
+    aliases: [profesija]
+    permission: professions.use
+  misijos:
+    description: Atidaro misijų meniu
+    permission: professions.quests
+  profadmin:
+    description: Profesijų administravimo komanda
+    permission: professions.admin
+  villageradmin:
+    description: Villagerių lygių ir prekybos administravimo meniu
+    aliases: [vadmin, kaimieciuadmin]
+    permission: professions.admin.villagers
+    usage: /villageradmin
+  liga:
+    description: Parodo žaidėjo ligas
+    aliases: [ligos]
+    permission: professions.disease
+  vaistai:
+    description: Atidaro vaistų ir receptų meniu
+    permission: professions.use
+  uzdetiliga:
+    description: Uždeda ligą žaidėjui
+    permission: professions.admin
+  nuimtiliga:
+    description: Nuima visas žaidėjo ligas
+    permission: professions.admin
+permissions:
+  professions.use:
+    default: true
+  professions.quests:
+    default: true
+  professions.admin:
+    default: op
+    children:
+      professions.admin.villagers: true
+  professions.admin.villagers:
+    description: Leidžia valdyti villagerių XP, lygius, profesijas ir peržiūrėti pasiūlymus
+    default: op
+  professions.admin.race-leaders:
+    description: Leidžia paskirti ir nuimti rasių valdovus
+    default: op
+  professions.admin.reload:
+    default: op
+  professions.admin.setlevel:
+    default: op
+  professions.admin.addxp:
+    default: op
+  professions.admin.reset:
+    default: op
+  professions.disease:
+    default: true
+  professions.bypass:
+    default: op

@@ -1,0 +1,27 @@
+package com.server.professions.xp;
+
+public enum XPSource {
+    HARVEST_CROP,
+    MINE_ORE,
+    CRAFT_ITEM,
+    SMELT_ITEM,
+    FISH,
+    ENCHANT_ITEM,
+    PLACE_BLOCK,
+    TRADE,
+    SELL_ITEM,
+    BUY_ITEM,
+    HEAL_PLAYER,
+    BREW_POTION,
+    BREAK_BLOCK,
+    BREED_ENTITY,
+    KILL_ENTITY,
+    COLLECT_ITEM,
+    EAT_FOOD,
+    TAME_ENTITY,
+    WALK_DISTANCE,
+    SWIM_DISTANCE,
+    BOAT_DISTANCE,
+    ADMIN,
+    QUEST_REWARD
+}

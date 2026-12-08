@@ -1,0 +1,1860 @@
+storage:
+  type: YAML
+  sqlite-file: professions.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    username: root
+    password: ''
+    parameters: useSSL=false&allowPublicKeyRetrieval=true
+save-interval-seconds: 300
+food-quality:
+  enabled: true
+  excellent-saturation: 2.0
+  levels:
+    '1': {burn-chance: 20, excellent-chance: 0, shelf-life-hours: 6}
+    '20': {burn-chance: 12, excellent-chance: 10, shelf-life-hours: 12}
+    '40': {burn-chance: 7, excellent-chance: 18, shelf-life-hours: 24}
+    '60': {burn-chance: 3, excellent-chance: 25, shelf-life-hours: 36}
+    '80': {burn-chance: 0, excellent-chance: 35, shelf-life-hours: 48}
+diseases:
+  system-version: 2
+  effect-duration-seconds: 75
+  check-interval-seconds: 5
+  cold-temperature: 0.25
+  hot-temperature: 1.5
+  cold-exposure-minutes: 15
+  sun-exposure-minutes: 12
+  travel:
+    minutes-without-rest: 30
+    required-blocks: 4000
+    rest-seconds: 120
+  spoiled-food: [ROTTEN_FLESH, POISONOUS_POTATO, SPIDER_EYE, PUFFERFISH]
+max-professions: 1
+luckperms:
+  suffix:
+    enabled: true
+    priority: 100
+    format: ' &8[&d%profession% &f%level% &7LVL%prestige%&8]'
+levels:
+  balance-version: 2
+  max-level: 100
+  milestones-enabled: true
+  formula-enabled: true
+  base-xp: 600
+  xp-per-level: 90
+  quadratic-xp: 9
+  work-xp-multiplier: 1.25
+  quest-xp-multiplier: 2.0
+  mission-reward-version: 1
+  weekly-quest-xp-multiplier: 2.5
+  daily-quest-level-share: 0.08
+  weekly-quest-level-share: 0.25
+  requirements: [100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000, 5000, 6250, 7750, 9500, 11500, 14000, 17000, 20500, 24500, 29000, 33500, 38000, 42500, 47000, 51500, 56000, 60500, 65000, 69500, 74000, 78500, 83000, 87500, 92000, 96500, 101000, 105500, 110000, 114500, 119000, 123500, 128000, 132500, 137000, 141500, 146000, 150500, 155000, 159500, 164000, 168500, 173000, 177500, 182000, 186500, 191000, 195500, 200000, 204500, 209000, 213500, 218000, 222500, 227000, 231500, 236000, 240500, 245000, 249500, 254000, 258500, 263000, 267500, 272000, 276500, 281000, 285500, 290000, 294500, 299000, 303500, 308000, 312500, 317000, 321500, 326000, 330500, 335000, 339500, 344000, 348500, 353000, 357500, 362000, 366500, 371000, 375500, 380000, 384500]
+anti-farm:
+  enabled: false
+  cooldown-seconds: 0
+  xp-limit-per-minute: 600
+  xp-limit-per-hour: 10000
+gui:
+  professions-title: '&5✦ &fProfesijos'
+  info-title: '&5✦ &f%profession%'
+  quests-title: '&5✦ &fMisijos: %profession%'
+  filler: GRAY_STAINED_GLASS_PANE
+  professions-layout-version: 1
+  professions:
+    farmer: {slot: 0, icon: WHEAT}
+    blacksmith: {slot: 2, icon: ANVIL}
+    enchanter: {slot: 6, icon: ENCHANTING_TABLE}
+    baker: {slot: 8, icon: BREAD}
+    merchant: {slot: 4, icon: EMERALD}
+    alchemist: {slot: 11, icon: BREWING_STAND}
+    shepherd: {slot: 15, icon: LEAD}
+effects:
+  level-up:
+    enabled: true
+    sound: ENTITY_PLAYER_LEVELUP
+    particle: END_ROD
+    particle-count: 30
+    title: '&d%profession%'
+    subtitle: '&7Pasiekei &f%level% &7lygį!'
+    actionbar: true
+professions:
+  farmer:
+    color: '&a'
+    display-name: '&aŽemdirbys'
+    level-50-title: '&aŽemvaldys'
+    description:
+      - '&7Žemdirbys augina, prižiūri ir renka savo užaugintą derlių.'
+      - '&7XP gauni tik nuėmęs visiškai subrendusius augalus.'
+      - '&7Augink ir rink kviečius, morkas, bulves, burokėlius bei cukranendres.'
+      - '&7Moliūgai ir melionai suteikia daugiau XP nei įprasti augalai.'
+      - '&7Prižiūrėk bitynus, rink medų ir atrakink bičių patobulinimus.'
+    perks: ['Lucky Harvest I', 'Farmer''s Touch', 'Bonus Crops']
+  blacksmith:
+    color: '&7'
+    display-name: '&7Amatininkas'
+    level-50-title: '&7Runakalys'
+    description:
+      - '&7Amatininkas specializuojasi vertingų rūdų kasime ir jų išgavime.'
+      - '&7XP gauni pats iškasęs registruotą rūdos bloką.'
+      - '&7Kask geležies, aukso, deimantų, smaragdų ir raudonųjų dulkių rūdas.'
+      - '&7Daugiausia XP suteikia reta senovinių liekanų rūda Nether pasaulyje.'
+    perks: ['Extra Ingot I', 'Master Smith']
+  enchanter:
+    color: '&5'
+    display-name: '&5Žynys'
+    level-50-title: '&5Orakulas'
+    description:
+      - '&7Žynys stiprina daiktus užkeikimais ir medžioja magijos monstrus.'
+      - '&7XP gauni už kiekvieną užbūrimą, atliktą prie užbūrimo stalo.'
+      - '&7Stalo pasirinkimai: I nuo 5, II nuo 10, III nuo 20 lygio.'
+      - '&7Eliksyrų virimas ir lecterno ritualai priklauso Eliksyrininkui / Alchemikui.'
+    perks: ['Arcane Knowledge']
+  baker:
+    color: '&e'
+    display-name: '&eKepėjas'
+    level-50-title: '&eGyduonis'
+    description:
+      - '&7Kepėjas ruošia maistą, kuris padeda žaidėjams atkurti alkio juostą.'
+      - '&7XP gauni už kiekvieną rankomis pagamintą registruotą maisto vienetą.'
+      - '&7Gamink duoną, pyragus, sausainius, keptą jautieną ir moliūgų pyragą.'
+      - '&7Gamindamas daug daiktų vienu metu, XP gauni už visą pagamintą kiekį.'
+    perks: ['Fresh Ingredients']
+  merchant:
+    color: '&2'
+    display-name: '&2Prekeivis'
+    level-50-title: '&2Magnatas'
+    description:
+      - '&7Prekeivis skirtas žaidėjams, kurie užsiima pirkimu ir daiktų pardavimu.'
+      - '&7Prekiauk su kaimiečiais, pirk jų prekes ir parduok savo atsargas.'
+      - '&7Prekeivio misijos fiksuoja kiekvieną sėkmingą prekybą su kaimiečiu.'
+    perks: ['Trade Bonus']
+  alchemist:
+    color: '&b'
+    display-name: '&bEliksyrininkas'
+    level-50-title: '&bAlchemikas'
+    title-level: 51
+    description:
+      - '&7Pradžia: silpnumo eliksyrai, reagentai, buteliukai ir stiklo lydymas.'
+      - '&7Gydymas I nuo 5, atsparumas ugniai nuo 10, jėga I nuo 15, greitis I nuo 20.'
+      - '&7XP taip pat suteikia vorų, liepsnų, raganų ir kitų reagentų monstrų medžioklė.'
+      - '&7Iki 20 lygio darbų XP +50%, iki 50 lygio +25%.'
+      - '&7Lecterno ritualai nuo 1 lygio; nuo 51 tampi Alchemiku.'
+  shepherd:
+    color: '&6'
+    display-name: '&6Piemuo'
+    level-50-title: '&6Ganytojas'
+    title-level: 51
+    description:
+      - '&7Pradžia: vištų veisimas. Karvės nuo 5, avys nuo 10, kiaulės nuo 15.'
+      - '&7Katės nuo 25, vilkai nuo 30, arkliai nuo 35 lygio.'
+      - '&7Nuo 5 lygio gydyk sužeistus žolėdžius: pritūpk ir spausk su kviečiais.'
+      - '&7Atrakink papildomą vilną, trumpesnį tėvų poilsį ir greitesnį jauniklių augimą.'
+      - '&7Nuo 51 lygio tampi Ganytoju.'
+xp-sources:
+  farmer:
+    harvest:
+      WHEAT: 12
+      CARROTS: 16
+      POTATOES: 20
+      BEETROOTS: 24
+      COCOA: 28
+      SUGAR_CANE: 8
+      PUMPKIN: 28
+      MELON: 32
+      NETHER_WART: 40
+  blacksmith:
+    mine:
+      IRON_ORE: 24
+      DEEPSLATE_IRON_ORE: 30
+      GOLD_ORE: 36
+      DEEPSLATE_GOLD_ORE: 44
+      DIAMOND_ORE: 90
+      DEEPSLATE_DIAMOND_ORE: 110
+      EMERALD_ORE: 110
+      ANCIENT_DEBRIS: 180
+      REDSTONE_ORE: 22
+      DEEPSLATE_REDSTONE_ORE: 28
+      COAL_ORE: 14
+      DEEPSLATE_COAL_ORE: 18
+      COPPER_ORE: 18
+      DEEPSLATE_COPPER_ORE: 22
+      DEEPSLATE_EMERALD_ORE: 140
+      LAPIS_ORE: 28
+      DEEPSLATE_LAPIS_ORE: 34
+      NETHER_GOLD_ORE: 22
+      NETHER_QUARTZ_ORE: 20
+      COBBLESTONE: 2
+      STONE: 2
+      DEEPSLATE: 3
+      GRANITE: 3
+      DIORITE: 3
+    smelt:
+      COPPER_INGOT: 8
+      IRON_INGOT: 10
+      GOLD_INGOT: 16
+      NETHERITE_SCRAP: 60
+    craft:
+      WOODEN_SWORD: 8
+      WOODEN_PICKAXE: 12
+      WOODEN_AXE: 12
+      WOODEN_SHOVEL: 6
+      WOODEN_HOE: 8
+      STONE_SWORD: 12
+      STONE_PICKAXE: 18
+      STONE_AXE: 18
+      STONE_SHOVEL: 8
+      STONE_HOE: 12
+      IRON_SWORD: 30
+      IRON_PICKAXE: 45
+      IRON_AXE: 45
+      IRON_SHOVEL: 18
+      IRON_HOE: 30
+      IRON_HELMET: 40
+      IRON_CHESTPLATE: 60
+      IRON_LEGGINGS: 55
+      IRON_BOOTS: 35
+      GOLDEN_SWORD: 32
+      GOLDEN_PICKAXE: 48
+      GOLDEN_AXE: 48
+      GOLDEN_SHOVEL: 20
+      GOLDEN_HOE: 32
+      GOLDEN_HELMET: 45
+      GOLDEN_CHESTPLATE: 65
+      GOLDEN_LEGGINGS: 60
+      GOLDEN_BOOTS: 40
+      DIAMOND_SWORD: 70
+      DIAMOND_PICKAXE: 100
+      DIAMOND_AXE: 100
+      DIAMOND_SHOVEL: 40
+      DIAMOND_HOE: 70
+      DIAMOND_HELMET: 100
+      DIAMOND_CHESTPLATE: 150
+      DIAMOND_LEGGINGS: 130
+      DIAMOND_BOOTS: 85
+      SHIELD: 20
+      SHEARS: 20
+      ANVIL: 120
+      CHAIN: 3
+      IRON_BARS: 2
+  baker:
+    medicine-xp: 30
+    craft:
+      BREAD: 18
+      CAKE: 100
+      COOKIE: 3
+      COOKED_BEEF: 12
+      PUMPKIN_PIE: 32
+      SUGAR: 2
+      MUSHROOM_STEW: 24
+      BEETROOT_SOUP: 32
+      RABBIT_STEW: 60
+      GOLDEN_CARROT: 10
+      GOLDEN_APPLE: 80
+      GLISTERING_MELON_SLICE: 12
+      SUSPICIOUS_STEW: 28
+    smelt:
+      COOKED_BEEF: 12
+      COOKED_PORKCHOP: 12
+      COOKED_CHICKEN: 10
+      COOKED_MUTTON: 10
+      COOKED_RABBIT: 14
+      COOKED_COD: 10
+      COOKED_SALMON: 12
+      BAKED_POTATO: 16
+  enchanter:
+    enchant-xp: 30
+    enchant-tier-xp:
+      '1': 40
+      '2': 80
+      '3': 140
+    kill:
+      SPIDER: 20
+      CAVE_SPIDER: 24
+      CREEPER: 30
+      BLAZE: 55
+      WITCH: 70
+  alchemist:
+    brew:
+      POTION: 80
+      SPLASH_POTION: 110
+      LINGERING_POTION: 160
+    craft:
+      GLASS_BOTTLE: 6
+      FERMENTED_SPIDER_EYE: 25
+      BLAZE_POWDER: 12
+      MAGMA_CREAM: 25
+      BREWING_STAND: 40
+    smelt:
+      GLASS: 8
+    kill:
+      SPIDER: 22
+      CAVE_SPIDER: 28
+      BLAZE: 55
+      WITCH: 75
+      CREEPER: 30
+      SLIME: 18
+      MAGMA_CUBE: 28
+activity-xp:
+  farmer:
+    COLLECT_ITEM: 8
+  shepherd:
+    BREED_ENTITY: 45
+    TAME_ENTITY: 80
+    COLLECT_ITEM: 25
+  blacksmith:
+    CRAFT_ITEM: 20
+  enchanter:
+    KILL_ENTITY: 20
+  baker:
+    SMELT_ITEM: 12
+  merchant:
+    TRADE: 50
+level-rewards: {}
+abilities:
+  farmer:
+    5: {id: lucky_harvest_1, name: '&aLucky Harvest I', type: BONUS_DROP_CHANCE, value: 5, sources: [HARVEST_CROP], description: ['&7Turi &a5% &7tikimybę gauti', '&7papildomą derlių.']}
+    10: {id: green_thumb_1, name: '&2Green Thumb I', type: CROP_GROW_CHANCE, value: 10, sources: [HARVEST_CROP], description: ['&7Turi &a10% &7tikimybę pasodinti', '&7derlių su vienu augimo etapu.']}
+    15: {id: farmer_luck, name: '&eFarmer''s Luck', type: XP_MULTIPLIER, value: 10, sources: [HARVEST_CROP], description: ['&7Gauni &a10% &7daugiau Ūkininko XP.']}
+    20: {id: double_harvest, name: '&6Double Harvest', type: DOUBLE_DROP_CHANCE, value: 10, sources: [HARVEST_CROP], description: ['&7Turi &a10% &7tikimybę gauti', '&7papildomą derliaus kopiją.']}
+    30: {id: lucky_harvest_2, name: '&aLucky Harvest II', type: BONUS_DROP_CHANCE, value: 10, sources: [HARVEST_CROP], description: ['&7Papildomo derliaus tikimybė: &a10%.']}
+    40: {id: green_thumb_2, name: '&2Green Thumb II', type: CROP_GROW_CHANCE, value: 20, sources: [HARVEST_CROP], description: ['&7Pasėlio ataugimo tikimybė: &a20%.']}
+    50: {id: harvest_master, name: '&eHarvest Master', type: XP_MULTIPLIER, value: 15, sources: [HARVEST_CROP], description: ['&7Gauni &a15% &7daugiau Ūkininko XP.']}
+    60: {id: triple_harvest, name: '&6Triple Harvest', type: TRIPLE_DROP_CHANCE, value: 5, sources: [HARVEST_CROP], description: ['&7Turi &a5% &7tikimybę gauti', '&7dvi papildomas derliaus kopijas.']}
+    70: {id: animal_friend, name: '&aAnimal Friend', type: COSMETIC, value: 0, description: ['&7Gyvulių produktų bonusas skirtas', '&7būsimai gyvulių veiklai.'], enabled: false}
+    80: {id: super_harvest, name: '&aSuper Harvest', type: BONUS_DROP_CHANCE, value: 15, sources: [HARVEST_CROP], description: ['&7Papildomo derliaus tikimybė: &a15%.']}
+    90: {id: natures_blessing, name: '&2Nature''s Blessing', type: AUTO_REPLANT_CHANCE, value: 10, sources: [HARVEST_CROP], description: ['&7Turi &a10% &7tikimybę automatiškai', '&7atsodinti derlių.']}
+    100: {id: master_farmer, name: '&6&lMASTER FARMER', type: MASTER, value: 25, bonus-drop-value: 20, sources: [HARVEST_CROP], description: ['&7+&a25% &7Ūkininko XP', '&7+&a20% &7papildomo derliaus tikimybė']}
+  blacksmith:
+    5: {id: strong_arms_1, name: '&8Strong Arms I', type: BONUS_DROP_CHANCE, value: 5, sources: [MINE_ORE], description: ['&7Papildomo rūdos drop tikimybė: &a5%.']}
+    10: {id: efficient_smelting, name: '&6Efficient Smelting', type: BONUS_DROP_CHANCE, value: 10, sources: [SMELT_ITEM], description: ['&7Papildomo ingot tikimybė lydant: &a10%.'], enabled: false}
+    15: {id: mining_knowledge, name: '&eMining Knowledge', type: XP_MULTIPLIER, value: 10, sources: [MINE_ORE], description: ['&7Gauni &a10% &7daugiau Kalvio XP.']}
+    20: {id: ore_finder, name: '&6Ore Finder', type: BONUS_DROP_CHANCE, value: 7, sources: [MINE_ORE], description: ['&7Papildomo rūdos drop tikimybė: &a7%.']}
+    30: {id: strong_arms_2, name: '&8Strong Arms II', type: BONUS_DROP_CHANCE, value: 10, sources: [MINE_ORE], description: ['&7Papildomo rūdos drop tikimybė: &a10%.']}
+    40: {id: master_smelter, name: '&6Master Smelter', type: BONUS_DROP_CHANCE, value: 15, sources: [SMELT_ITEM], description: ['&7Papildomo ingot tikimybė lydant: &a15%.'], enabled: false}
+    50: {id: blacksmith_knowledge, name: '&eBlacksmith Knowledge', type: XP_MULTIPLIER, value: 15, sources: [MINE_ORE], description: ['&7Gauni &a15% &7daugiau Kalvio XP.']}
+    60: {id: lucky_miner, name: '&6Lucky Miner', type: DOUBLE_DROP_CHANCE, value: 5, sources: [MINE_ORE], description: ['&7Turi &a5% &7tikimybę gauti', '&7papildomą rūdos drop.']}
+    70: {id: metal_master, name: '&8Metal Master', type: BONUS_DROP_CHANCE, value: 15, sources: [SMELT_ITEM], description: ['&7Papildomo ingot tikimybė: &a15%.'], enabled: false}
+    80: {id: fortune_smith, name: '&6Fortune Smith', type: BONUS_DROP_CHANCE, value: 10, sources: [MINE_ORE], description: ['&7Papildomo mining drop tikimybė: &a10%.']}
+    90: {id: ancient_knowledge, name: '&8Ancient Knowledge', type: XP_MULTIPLIER, value: 25, sources: [MINE_ORE], description: ['&7Ancient Debris bonusui reikia', '&7atskiro source filtro.'], enabled: false}
+    100: {id: master_blacksmith, name: '&6&lMASTER BLACKSMITH', type: MASTER, value: 25, bonus-drop-value: 20, sources: [MINE_ORE], description: ['&7+&a25% &7Kalvio XP', '&7+&a20% &7papildomo rūdos drop tikimybė']}
+  enchanter:
+    5: {id: arcane_knowledge_1, name: '&dArcane Knowledge I', type: XP_MULTIPLIER, value: 5, sources: [ENCHANT_ITEM], description: ['&7Gauni 5% daugiau užbūrimo XP.']}
+    10: {id: enchanters_luck, name: '&dEnchanter''s Luck', type: XP_MULTIPLIER, value: 10, sources: [ENCHANT_ITEM], description: ['&7Gauni 10% daugiau užbūrimo XP.']}
+    15: {id: mana_efficiency_1, name: '&5Mana Efficiency I', type: ENCHANT_COST_REDUCTION, value: 5, sources: [ENCHANT_ITEM], description: ['&7Enchanting kainuoja &a5% &7mažiau XP.']}
+    20: {id: arcane_knowledge_2, name: '&dArcane Knowledge II', type: XP_MULTIPLIER, value: 15, sources: [ENCHANT_ITEM], description: ['&7Gauni 15% daugiau užbūrimo XP.']}
+    30: {id: enchanters_fortune, name: '&dEnchanter''s Fortune', type: COSMETIC, value: 0, description: ['&7Geresniems enchant rezultatams reikia', '&7atskiros enchant lentelės sistemos.'], enabled: false}
+    40: {id: mana_efficiency_2, name: '&5Mana Efficiency II', type: ENCHANT_COST_REDUCTION, value: 10, sources: [ENCHANT_ITEM], description: ['&7Enchanting kainuoja &a10% &7mažiau XP.']}
+    50: {id: arcane_mastery, name: '&dArcane Mastery', type: XP_MULTIPLIER, value: 20, sources: [ENCHANT_ITEM], description: ['&7Gauni 20% daugiau užbūrimo XP.']}
+    80: {id: arcane_fortune, name: '&dArcane Fortune', type: XP_MULTIPLIER, value: 25, sources: [ENCHANT_ITEM], description: ['&7Gauni 25% daugiau užbūrimo XP.']}
+    90: {id: grand_enchanter, name: '&dGrand Enchanter', type: COSMETIC, value: 0, description: ['&7Papildomam enchant reward reikia', '&7reward sistemos prijungimo.'], enabled: false}
+    100: {id: master_enchanter, name: '&6&lMASTER ENCHANTER', type: XP_MULTIPLIER, value: 30, sources: [ENCHANT_ITEM], description: ['&7Gauni 30% daugiau užbūrimo XP.']}
+  baker:
+    5: {id: quick_cook, name: '&6Quick Cook', type: XP_MULTIPLIER, value: 5, sources: [CRAFT_ITEM], description: ['&7Gauni &a5% &7daugiau maisto XP.']}
+    10: {id: healthy_meal, name: '&eHealthy Meal', type: BONUS_DROP_CHANCE, value: 5, sources: [CRAFT_ITEM], description: ['&7Papildomo maisto tikimybė: &a5%.']}
+    20: {id: first_aid, name: '&cFirst Aid', type: XP_MULTIPLIER, value: 10, sources: [HEAL_PLAYER], description: ['&7Gauni &a10% &7daugiau gydymo XP.'], enabled: false}
+    30: {id: master_cook, name: '&6Master Cook', type: XP_MULTIPLIER, value: 10, sources: [CRAFT_ITEM], description: ['&7Gauni &a10% &7daugiau maisto XP.']}
+    50: {id: doctor, name: '&cDoctor', type: XP_MULTIPLIER, value: 15, sources: [HEAL_PLAYER], description: ['&7Gauni &a15% &7daugiau gydymo XP.'], enabled: false}
+    60: {id: emergency_heal, name: '&cEmergency Heal', type: COSMETIC, value: 0, description: ['&7Reikalinga gydymo cooldown sistema.'], enabled: false}
+    80: {id: healthy_kitchen, name: '&6Healthy Kitchen', type: BONUS_DROP_CHANCE, value: 15, sources: [CRAFT_ITEM], description: ['&7Papildomo maisto tikimybė: &a15%.']}
+    90: {id: life_saver, name: '&cLife Saver', type: XP_MULTIPLIER, value: 20, sources: [HEAL_PLAYER], description: ['&7Gauni &a20% &7daugiau gydymo XP.'], enabled: false}
+    100: {id: master_medic, name: '&6&lMASTER MEDIC', type: XP_MULTIPLIER, value: 25, sources: [CRAFT_ITEM, HEAL_PLAYER], description: ['&7+&a25% &7maisto ir gydymo XP.']}
+  merchant:
+    5: {id: better_deals_1, name: '&eBetter Deals I', type: SALE_MULTIPLIER, value: 2, sources: [SELL_ITEM], description: ['&7+&a2% &7pardavimo vertė.'], enabled: false}
+    10: {id: traders_luck_1, name: '&eTrader''s Luck', type: BONUS_DROP_CHANCE, value: 5, sources: [TRADE], description: ['&7Papildomo prekybos reward tikimybė: &a5%.'], enabled: false}
+    15: {id: negotiator, name: '&eNegotiator', type: XP_MULTIPLIER, value: 5, sources: [TRADE, SELL_ITEM, BUY_ITEM], description: ['&7Gauni &a5% &7daugiau Pirklio XP.'], enabled: false}
+    20: {id: better_deals_2, name: '&eBetter Deals II', type: SALE_MULTIPLIER, value: 5, sources: [SELL_ITEM], description: ['&7+&a5% &7pardavimo vertė.'], enabled: false}
+    30: {id: merchants_eye, name: '&eMerchant''s Eye', type: PURCHASE_DISCOUNT, value: 10, sources: [BUY_ITEM], description: ['&7- &a10% &7NPC parduotuvių kaina.'], enabled: false}
+    40: {id: traders_luck_2, name: '&eTrader''s Luck II', type: BONUS_DROP_CHANCE, value: 10, sources: [TRADE], description: ['&7Papildomo prekybos reward tikimybė: &a10%.'], enabled: false}
+    50: {id: businessman, name: '&eBusinessman', type: XP_MULTIPLIER, value: 15, sources: [TRADE, SELL_ITEM, BUY_ITEM], description: ['&7Gauni &a15% &7daugiau Pirklio XP.'], enabled: false}
+    60: {id: better_deals_3, name: '&eBetter Deals III', type: SALE_MULTIPLIER, value: 7, sources: [SELL_ITEM], description: ['&7+&a7% &7pardavimo vertė.'], enabled: false}
+    70: {id: rich_merchant, name: '&eRich Merchant', type: SALE_MULTIPLIER, value: 10, sources: [SELL_ITEM], description: ['&7+&a10% &7ekonominis bonusas.'], enabled: false}
+    80: {id: master_negotiator, name: '&eMaster Negotiator', type: XP_MULTIPLIER, value: 20, sources: [TRADE, SELL_ITEM, BUY_ITEM], description: ['&7Gauni &a20% &7daugiau Pirklio XP.'], enabled: false}
+    90: {id: market_master, name: '&eMarket Master', type: SALE_MULTIPLIER, value: 10, sources: [SELL_ITEM], description: ['&7+&a10% &7prekybos bonusas.'], enabled: false}
+    100: {id: master_merchant, name: '&6&lMASTER MERCHANT', type: XP_MULTIPLIER, value: 25, sources: [TRADE, SELL_ITEM, BUY_ITEM], description: ['&7+&a25% &7Pirklio XP', '&7Reikia shop integracijos.'], enabled: false}
+profession-fishing-quests:
+  fishing-cod:
+    type: FISH
+    materials: [COD]
+    stages: [{target: 8, xp-reward: 125, target-description: 'Meškere pagauti 8 menkes'}, {target: 16, xp-reward: 250, target-description: 'Meškere pagauti 16 menkių'}, {target: 32, xp-reward: 500, target-description: 'Meškere pagauti 32 menkes'}]
+    display: {name: '&d&lŽvejybos misija &8▪ &fMenkių laimikis', description: '&7Pagauk menkių meškere. Pirkimas, rinkimas ir žuvų žudymas neskaičiuojami.', icon: COD, accent: '&d'}
+  fishing-salmon:
+    type: FISH
+    materials: [SALMON]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Meškere pagauti 8 lašišas'}, {target: 16, xp-reward: 300, target-description: 'Meškere pagauti 16 lašišų'}, {target: 32, xp-reward: 600, target-description: 'Meškere pagauti 32 lašišas'}]
+    display: {name: '&d&lŽvejybos misija &8▪ &fLašišų laimikis', description: '&7Pagauk lašišų meškere. Skaičiuojami tik tikri žvejybos laimikiai.', icon: SALMON, accent: '&d'}
+  fishing-tropical:
+    type: FISH
+    materials: [TROPICAL_FISH]
+    stages: [{target: 2, xp-reward: 200, target-description: 'Meškere pagauti 2 tropines žuvis'}, {target: 5, xp-reward: 400, target-description: 'Meškere pagauti 5 tropines žuvis'}, {target: 10, xp-reward: 800, target-description: 'Meškere pagauti 10 tropinių žuvų'}]
+    display: {name: '&d&lŽvejybos misija &8▪ &fSpalvingas laimikis', description: '&7Ištrauk retų tropinių žuvų meškere, ne kibiru.', icon: TROPICAL_FISH, accent: '&d'}
+  fishing-pufferfish:
+    type: FISH
+    materials: [PUFFERFISH]
+    stages: [{target: 3, xp-reward: 175, target-description: 'Meškere pagauti 3 pūsliažuves'}, {target: 6, xp-reward: 350, target-description: 'Meškere pagauti 6 pūsliažuves'}, {target: 12, xp-reward: 700, target-description: 'Meškere pagauti 12 pūsliažuvių'}]
+    display: {name: '&d&lŽvejybos misija &8▪ &fDygliuotas laimikis', description: '&7Pagauk pūsliažuvių meškere ir saugokis jų nuodų.', icon: PUFFERFISH, accent: '&d'}
+  fishing-mixed:
+    type: FISH
+    materials: [COD, SALMON, TROPICAL_FISH, PUFFERFISH]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Meškere pagauti 16 bet kokių žuvų'}, {target: 32, xp-reward: 300, target-description: 'Meškere pagauti 32 bet kokias žuvis'}, {target: 64, xp-reward: 600, target-description: 'Meškere pagauti 64 bet kokias žuvis'}]
+    display: {name: '&d&lŽvejybos misija &8▪ &fPilnas žuvų krepšys', description: '&7Žvejok menkes, lašišas, tropines žuvis arba pūsliažuves. Visos šios rūšys skaičiuojamos kartu.', icon: FISHING_ROD, accent: '&d'}
+quests:
+  alchemist-weakness-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [WEAKNESS]
+    stages: [{target: 6, xp-reward: 125, target-description: 'Išvirti 6 silpnumo eliksyrus'}, {target: 15, xp-reward: 250, target-description: 'Išvirti 15 silpnumo eliksyrų'}, {target: 30, xp-reward: 500, target-description: 'Išvirti 30 silpnumo eliksyrų'}]
+    display: {name: '&b&lSilpnumo formulė', description: '&7Virk silpnumo eliksyrus. Tinka visos jų formos ir trukmės.', icon: POTION, accent: '&b'}
+  alchemist-healing-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [HEALING]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Išvirti 6 gydymo eliksyrus'}, {target: 15, xp-reward: 300, target-description: 'Išvirti 15 gydymo eliksyrų'}, {target: 30, xp-reward: 600, target-description: 'Išvirti 30 gydymo eliksyrų'}]
+    display: {name: '&b&lGyvybės lašai', description: '&7Ruošk gydymo eliksyrus. Tinka ir sustiprintos versijos.', icon: GLISTERING_MELON_SLICE, accent: '&b'}
+  alchemist-fire-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [FIRE_RESISTANCE]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Išvirti 6 atsparumo ugniai eliksyrus'}, {target: 15, xp-reward: 300, target-description: 'Išvirti 15 atsparumo ugniai eliksyrų'}, {target: 30, xp-reward: 600, target-description: 'Išvirti 30 atsparumo ugniai eliksyrų'}]
+    display: {name: '&b&lUgnies tramdytojas', description: '&7Paruošk apsaugą kelionėms į karštus kraštus.', icon: MAGMA_CREAM, accent: '&b'}
+  alchemist-strength-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [STRENGTH]
+    stages: [{target: 6, xp-reward: 175, target-description: 'Išvirti 6 jėgos eliksyrus'}, {target: 15, xp-reward: 350, target-description: 'Išvirti 15 jėgos eliksyrų'}, {target: 30, xp-reward: 700, target-description: 'Išvirti 30 jėgos eliksyrų'}]
+    display: {name: '&b&lKario užsakymas', description: '&7Virk jėgos eliksyrus. Tinka I ir II pakopos.', icon: BLAZE_POWDER, accent: '&b'}
+  alchemist-speed-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [SWIFTNESS]
+    stages: [{target: 6, xp-reward: 175, target-description: 'Išvirti 6 greičio eliksyrus'}, {target: 15, xp-reward: 350, target-description: 'Išvirti 15 greičio eliksyrų'}, {target: 30, xp-reward: 700, target-description: 'Išvirti 30 greičio eliksyrų'}]
+    display: {name: '&b&lVėjas buteliuke', description: '&7Virk greičio eliksyrus keliautojams. Tinka ir sustiprintos versijos.', icon: SUGAR, accent: '&b'}
+  alchemist-night-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [NIGHT_VISION]
+    stages: [{target: 6, xp-reward: 175, target-description: 'Išvirti 6 naktinio matymo eliksyrus'}, {target: 12, xp-reward: 350, target-description: 'Išvirti 12 naktinio matymo eliksyrų'}, {target: 24, xp-reward: 700, target-description: 'Išvirti 24 naktinio matymo eliksyrus'}]
+    display: {name: '&b&lŠviesa tamsoje', description: '&7Ruošk naktinio matymo eliksyrus požemių tyrinėtojams.', icon: GOLDEN_CARROT, accent: '&b'}
+  alchemist-water-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [WATER_BREATHING]
+    stages: [{target: 6, xp-reward: 200, target-description: 'Išvirti 6 kvėpavimo po vandeniu eliksyrus'}, {target: 12, xp-reward: 400, target-description: 'Išvirti 12 kvėpavimo po vandeniu eliksyrų'}, {target: 24, xp-reward: 800, target-description: 'Išvirti 24 kvėpavimo po vandeniu eliksyrus'}]
+    display: {name: '&b&lNarų atsargos', description: '&7Padėk narams tyrinėti gelmes kvėpavimo eliksyrais.', icon: PUFFERFISH, accent: '&b'}
+  alchemist-leaping-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [LEAPING]
+    stages: [{target: 6, xp-reward: 200, target-description: 'Išvirti 6 šoklumo eliksyrus'}, {target: 12, xp-reward: 400, target-description: 'Išvirti 12 šoklumo eliksyrų'}, {target: 24, xp-reward: 800, target-description: 'Išvirti 24 šoklumo eliksyrus'}]
+    display: {name: '&b&lTriušio šuolis', description: '&7Ruošk šoklumo eliksyrus. Tinka ir sustiprintos versijos.', icon: RABBIT_FOOT, accent: '&b'}
+  alchemist-regeneration-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [REGENERATION]
+    stages: [{target: 6, xp-reward: 225, target-description: 'Išvirti 6 regeneracijos eliksyrus'}, {target: 12, xp-reward: 450, target-description: 'Išvirti 12 regeneracijos eliksyrų'}, {target: 24, xp-reward: 900, target-description: 'Išvirti 24 regeneracijos eliksyrus'}]
+    display: {name: '&b&lAtsigavimo esencija', description: '&7Virk regeneracijos eliksyrus. Tinka ir sustiprintos versijos.', icon: GHAST_TEAR, accent: '&b'}
+  alchemist-poison-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [POISON]
+    stages: [{target: 6, xp-reward: 200, target-description: 'Išvirti 6 nuodų eliksyrus'}, {target: 12, xp-reward: 400, target-description: 'Išvirti 12 nuodų eliksyrų'}, {target: 24, xp-reward: 800, target-description: 'Išvirti 24 nuodų eliksyrus'}]
+    display: {name: '&b&lNuodų laboratorija', description: '&7Tyrinėk nuodus virdamas eliksyrus. Tinka ir sustiprintos versijos.', icon: SPIDER_EYE, accent: '&b'}
+  alchemist-invisibility-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [INVISIBILITY]
+    stages: [{target: 6, xp-reward: 225, target-description: 'Išvirti 6 nematomumo eliksyrus'}, {target: 12, xp-reward: 450, target-description: 'Išvirti 12 nematomumo eliksyrų'}, {target: 24, xp-reward: 900, target-description: 'Išvirti 24 nematomumo eliksyrus'}]
+    display: {name: '&b&lDingimo menas', description: '&7Pagamink nematomumo eliksyrų slaptoms kelionėms.', icon: FERMENTED_SPIDER_EYE, accent: '&b'}
+  alchemist-slow-falling-formula:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [SLOW_FALLING]
+    stages: [{target: 3, xp-reward: 200, target-description: 'Išvirti 3 lėto kritimo eliksyrus'}, {target: 9, xp-reward: 400, target-description: 'Išvirti 9 lėto kritimo eliksyrus'}, {target: 18, xp-reward: 800, target-description: 'Išvirti 18 lėto kritimo eliksyrų'}]
+    display: {name: '&b&lPlunksnos lengvumas', description: '&7Aprūpink aukštumų tyrinėtojus lėto kritimo eliksyrais.', icon: PHANTOM_MEMBRANE, accent: '&b'}
+  alchemist-spider-research:
+    profession: alchemist
+    type: KILL_ENTITY
+    materials: [SPIDER, CAVE_SPIDER]
+    stages: [{target: 8, xp-reward: 125, target-description: 'Nugalėti 8 vorus'}, {target: 20, xp-reward: 250, target-description: 'Nugalėti 20 vorų'}, {target: 40, xp-reward: 500, target-description: 'Nugalėti 40 vorų'}]
+    display: {name: '&b&lVorų tyrimai', description: '&7Medžiok vorus ir urvinius vorus reagentų paieškoms.', icon: SPIDER_EYE, accent: '&b'}
+  alchemist-creeper-research:
+    profession: alchemist
+    type: KILL_ENTITY
+    materials: [CREEPER]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Nugalėti 6 creeperius'}, {target: 15, xp-reward: 300, target-description: 'Nugalėti 15 creeperių'}, {target: 30, xp-reward: 600, target-description: 'Nugalėti 30 creeperių'}]
+    display: {name: '&b&lSprogimų tyrimai', description: '&7Medžiok creeperius laboratorijos ekspedicijoje.', icon: GUNPOWDER, accent: '&b'}
+  alchemist-slime-research:
+    profession: alchemist
+    type: KILL_ENTITY
+    materials: [SLIME, MAGMA_CUBE]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Nugalėti 8 gleives arba magmos kubus'}, {target: 20, xp-reward: 300, target-description: 'Nugalėti 20 gleivių arba magmos kubų'}, {target: 40, xp-reward: 600, target-description: 'Nugalėti 40 gleivių arba magmos kubų'}]
+    display: {name: '&b&lKlampūs eksperimentai', description: '&7Tyrinėk gleives ir magmos kubus juos medžiodamas.', icon: SLIME_BALL, accent: '&b'}
+  alchemist-blaze-research:
+    profession: alchemist
+    type: KILL_ENTITY
+    materials: [BLAZE]
+    stages: [{target: 5, xp-reward: 200, target-description: 'Nugalėti 5 liepsnas'}, {target: 12, xp-reward: 400, target-description: 'Nugalėti 12 liepsnų'}, {target: 24, xp-reward: 800, target-description: 'Nugalėti 24 liepsnas'}]
+    display: {name: '&b&lLiepsnojanti ekspedicija', description: '&7Keliauk į Nether tvirtovę ir medžiok liepsnas.', icon: BLAZE_ROD, accent: '&b'}
+  alchemist-witch-research:
+    profession: alchemist
+    type: KILL_ENTITY
+    materials: [WITCH]
+    stages: [{target: 3, xp-reward: 200, target-description: 'Nugalėti 3 raganas'}, {target: 6, xp-reward: 400, target-description: 'Nugalėti 6 raganas'}, {target: 12, xp-reward: 800, target-description: 'Nugalėti 12 raganų'}]
+    display: {name: '&b&lRaganų paslaptys', description: '&7Nugalėk laukines raganas tyrimų ekspedicijoje.', icon: GLASS_BOTTLE, accent: '&b'}
+  alchemist-eye-supplies:
+    profession: alchemist
+    type: COLLECT_ITEM
+    materials: [SPIDER_EYE]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 vorų akis'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 vorų akių'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 vorų akis'}]
+    display: {name: '&b&lNuodingų reagentų atsargos', description: '&7Pasiimk natūraliai iškritusias vorų akis. Žaidėjų išmesti daiktai neskaičiuojami.', icon: SPIDER_EYE, accent: '&b'}
+  alchemist-powder-supplies:
+    profession: alchemist
+    type: COLLECT_ITEM
+    materials: [GUNPOWDER]
+    stages: [{target: 8, xp-reward: 125, target-description: 'Surinkti 8 parako'}, {target: 20, xp-reward: 250, target-description: 'Surinkti 20 parako'}, {target: 40, xp-reward: 500, target-description: 'Surinkti 40 parako'}]
+    display: {name: '&b&lSprogstamųjų reagentų atsargos', description: '&7Surink natūraliai iškritusį paraką būsimiems bandymams.', icon: GUNPOWDER, accent: '&b'}
+  alchemist-tear-supplies:
+    profession: alchemist
+    type: COLLECT_ITEM
+    materials: [GHAST_TEAR]
+    stages: [{target: 2, xp-reward: 175, target-description: 'Surinkti 2 ghastų ašaras'}, {target: 5, xp-reward: 350, target-description: 'Surinkti 5 ghastų ašaras'}, {target: 10, xp-reward: 700, target-description: 'Surinkti 10 ghastų ašarų'}]
+    display: {name: '&b&lNether ašaros', description: '&7Surink natūraliai iškritusias ghastų ašaras regeneracijos tyrimams.', icon: GHAST_TEAR, accent: '&b'}
+  alchemist-brewing-equipment:
+    profession: alchemist
+    type: CRAFT_ITEM
+    materials: [BREWING_STAND]
+    stages: [{target: 1, xp-reward: 100, target-description: 'Pagaminti 1 virimo stovą'}, {target: 3, xp-reward: 200, target-description: 'Pagaminti 3 virimo stovus'}, {target: 6, xp-reward: 400, target-description: 'Pagaminti 6 virimo stovus'}]
+    display: {name: '&b&lLaboratorijos plėtra', description: '&7Gamink virimo stovus alchemijos dirbtuvėms.', icon: BREWING_STAND, accent: '&b'}
+  alchemist-cauldrons:
+    profession: alchemist
+    type: CRAFT_ITEM
+    materials: [CAULDRON]
+    stages: [{target: 1, xp-reward: 100, target-description: 'Pagaminti 1 katilą'}, {target: 3, xp-reward: 200, target-description: 'Pagaminti 3 katilus'}, {target: 6, xp-reward: 400, target-description: 'Pagaminti 6 katilus'}]
+    display: {name: '&b&lVandens rezervai', description: '&7Gamink katilus laboratorijos vandens atsargoms.', icon: CAULDRON, accent: '&b'}
+  shepherd-cattle-hunt:
+    profession: shepherd
+    type: KILL_ENTITY
+    materials: [COW, MUSHROOM_COW, MOOSHROOM]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Nužudyti 8 karves'}, {target: 16, xp-reward: 300, target-description: 'Nužudyti 16 karvių'}, {target: 32, xp-reward: 600, target-description: 'Nužudyti 32 karves'}]
+    display: {name: '&6&lJautienos atsargos', description: '&7Papildyk ūkio mėsos atsargas žudydamas karves.', icon: BEEF, accent: '&6'}
+  shepherd-sheep-hunt:
+    profession: shepherd
+    type: KILL_ENTITY
+    materials: [SHEEP]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Nužudyti 8 avis'}, {target: 16, xp-reward: 300, target-description: 'Nužudyti 16 avių'}, {target: 32, xp-reward: 600, target-description: 'Nužudyti 32 avis'}]
+    display: {name: '&6&lAvienos atsargos', description: '&7Papildyk ūkio mėsos atsargas žudydamas avis.', icon: MUTTON, accent: '&6'}
+  shepherd-pig-hunt:
+    profession: shepherd
+    type: KILL_ENTITY
+    materials: [PIG]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Nužudyti 8 kiaules'}, {target: 16, xp-reward: 300, target-description: 'Nužudyti 16 kiaulių'}, {target: 32, xp-reward: 600, target-description: 'Nužudyti 32 kiaules'}]
+    display: {name: '&6&lKiaulienos atsargos', description: '&7Papildyk ūkio mėsos atsargas žudydamas kiaules.', icon: PORKCHOP, accent: '&6'}
+  shepherd-chicken-hunt:
+    profession: shepherd
+    type: KILL_ENTITY
+    materials: [CHICKEN]
+    stages: [{target: 8, xp-reward: 125, target-description: 'Nužudyti 8 vištas'}, {target: 16, xp-reward: 250, target-description: 'Nužudyti 16 vištų'}, {target: 32, xp-reward: 500, target-description: 'Nužudyti 32 vištas'}]
+    display: {name: '&6&lVištienos atsargos', description: '&7Papildyk ūkio mėsos atsargas žudydamas vištas.', icon: CHICKEN, accent: '&6'}
+  shepherd-rabbit-hunt:
+    profession: shepherd
+    type: KILL_ENTITY
+    materials: [RABBIT]
+    stages: [{target: 4, xp-reward: 150, target-description: 'Nužudyti 4 triušius'}, {target: 8, xp-reward: 300, target-description: 'Nužudyti 8 triušius'}, {target: 16, xp-reward: 600, target-description: 'Nužudyti 16 triušių'}]
+    display: {name: '&6&lTriušienos atsargos', description: '&7Papildyk ūkio mėsos atsargas žudydamas triušius.', icon: RABBIT, accent: '&6'}
+  shepherd-livestock-hunt:
+    profession: shepherd
+    type: KILL_ENTITY
+    materials: [COW, MUSHROOM_COW, MOOSHROOM, SHEEP, PIG, CHICKEN, RABBIT]
+    stages: [{target: 12, xp-reward: 150, target-description: 'Nužudyti 12 ūkio gyvūnų'}, {target: 24, xp-reward: 300, target-description: 'Nužudyti 24 ūkio gyvūnus'}, {target: 48, xp-reward: 600, target-description: 'Nužudyti 48 ūkio gyvūnus'}]
+    display: {name: '&6&lŪkio mėsos tiekimas', description: '&7Žudyk karves, avis, kiaules, vištas arba triušius. Tinka bet kuris iš šių gyvūnų.', icon: IRON_SWORD, accent: '&6'}
+  shepherd-rabbit-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [RABBIT]
+    stages: [{target: 4, xp-reward: 150, target-description: 'Išveisti 4 triušių jauniklius'}, {target: 8, xp-reward: 300, target-description: 'Išveisti 8 triušių jauniklius'}, {target: 16, xp-reward: 600, target-description: 'Išveisti 16 triušių jauniklių'}]
+    display: {name: '&6&lTriušių šeimynos', description: '&7Plėsk triušių šeimynas juos veisdamas.', icon: CARROT, accent: '&6'}
+  shepherd-goat-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [GOAT]
+    stages: [{target: 3, xp-reward: 175, target-description: 'Išveisti 3 ožkiukus'}, {target: 6, xp-reward: 350, target-description: 'Išveisti 6 ožkiukus'}, {target: 12, xp-reward: 700, target-description: 'Išveisti 12 ožkiukų'}]
+    display: {name: '&6&lKalnų ganyklos', description: '&7Veisk kalnuose gyvenančias ožkas.', icon: GOAT_HORN, accent: '&6'}
+  shepherd-horse-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [HORSE]
+    stages: [{target: 2, xp-reward: 200, target-description: 'Išveisti 2 kumeliukus'}, {target: 4, xp-reward: 400, target-description: 'Išveisti 4 kumeliukus'}, {target: 8, xp-reward: 800, target-description: 'Išveisti 8 kumeliukus'}]
+    display: {name: '&6&lŽirgyno ateitis', description: '&7Veisk arklius ir augink naują žirgyno kartą.', icon: GOLDEN_CARROT, accent: '&6'}
+  shepherd-donkey-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [DONKEY, MULE]
+    stages: [{target: 2, xp-reward: 200, target-description: 'Išveisti 2 asiliukus arba mulus'}, {target: 4, xp-reward: 400, target-description: 'Išveisti 4 asiliukus arba mulus'}, {target: 8, xp-reward: 800, target-description: 'Išveisti 8 asiliukus arba mulus'}]
+    display: {name: '&6&lNešikų karavanas', description: '&7Veisk asilus arba kryžmink asilą su arkliu, kad gimtų mulas.', icon: CHEST, accent: '&6'}
+  shepherd-llama-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [LLAMA, TRADER_LLAMA]
+    stages: [{target: 2, xp-reward: 175, target-description: 'Išveisti 2 lamų jauniklius'}, {target: 5, xp-reward: 350, target-description: 'Išveisti 5 lamų jauniklius'}, {target: 10, xp-reward: 700, target-description: 'Išveisti 10 lamų jauniklių'}]
+    display: {name: '&6&lLamų karavanas', description: '&7Veisk lamas ir plėsk savo karavaną.', icon: HAY_BLOCK, accent: '&6'}
+  shepherd-cat-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [CAT]
+    stages: [{target: 3, xp-reward: 150, target-description: 'Išveisti 3 kačiukus'}, {target: 6, xp-reward: 300, target-description: 'Išveisti 6 kačiukus'}, {target: 12, xp-reward: 600, target-description: 'Išveisti 12 kačiukų'}]
+    display: {name: '&6&lŪkio murkliai', description: '&7Veisk prijaukintas kates ir augink kačiukus.', icon: COD, accent: '&6'}
+  shepherd-wolf-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [WOLF]
+    stages: [{target: 3, xp-reward: 175, target-description: 'Išveisti 3 vilkiukus'}, {target: 6, xp-reward: 350, target-description: 'Išveisti 6 vilkiukus'}, {target: 12, xp-reward: 700, target-description: 'Išveisti 12 vilkiukų'}]
+    display: {name: '&6&lGaujos pagausėjimas', description: '&7Veisk prijaukintus vilkus ir plėsk gaują.', icon: BONE, accent: '&6'}
+  shepherd-fox-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [FOX]
+    stages: [{target: 2, xp-reward: 175, target-description: 'Išveisti 2 lapiukus'}, {target: 5, xp-reward: 350, target-description: 'Išveisti 5 lapiukus'}, {target: 10, xp-reward: 700, target-description: 'Išveisti 10 lapiukų'}]
+    display: {name: '&6&lMiško globotiniai', description: '&7Veisk lapes su saldžiomis arba švytinčiomis uogomis.', icon: SWEET_BERRIES, accent: '&6'}
+  shepherd-bee-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [BEE]
+    stages: [{target: 3, xp-reward: 150, target-description: 'Išveisti 3 bites'}, {target: 6, xp-reward: 300, target-description: 'Išveisti 6 bites'}, {target: 12, xp-reward: 600, target-description: 'Išveisti 12 bičių'}]
+    display: {name: '&6&lDūzgiantis ūkis', description: '&7Duok bitėms gėlių ir plėsk jų šeimyną.', icon: DANDELION, accent: '&6'}
+  shepherd-turtle-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [TURTLE]
+    stages: [{target: 2, xp-reward: 200, target-description: 'Suporuoti vėžlius 2 kartus'}, {target: 4, xp-reward: 400, target-description: 'Suporuoti vėžlius 4 kartus'}, {target: 8, xp-reward: 800, target-description: 'Suporuoti vėžlius 8 kartus'}]
+    display: {name: '&6&lPaplūdimio šeimynos', description: '&7Veisk vėžlius su jūržolėmis. Progresas skiriamas poravimosi metu, ne išsiritus.', icon: SEAGRASS, accent: '&6'}
+  shepherd-panda-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [PANDA]
+    stages: [{target: 2, xp-reward: 225, target-description: 'Išveisti 2 pandų jauniklius'}, {target: 4, xp-reward: 450, target-description: 'Išveisti 4 pandų jauniklius'}, {target: 8, xp-reward: 900, target-description: 'Išveisti 8 pandų jauniklius'}]
+    display: {name: '&6&lBambukų šeimyna', description: '&7Veisk pandas prie bambukų ir rūpinkis jų buveine.', icon: BAMBOO, accent: '&6'}
+  shepherd-axolotl-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [AXOLOTL]
+    stages: [{target: 2, xp-reward: 200, target-description: 'Išveisti 2 aksolotlius'}, {target: 5, xp-reward: 400, target-description: 'Išveisti 5 aksolotlius'}, {target: 10, xp-reward: 800, target-description: 'Išveisti 10 aksolotlių'}]
+    display: {name: '&6&lPovandeninis darželis', description: '&7Veisk aksolotlius naudodamas kibirus su tropinėmis žuvimis.', icon: TROPICAL_FISH_BUCKET, accent: '&6'}
+  shepherd-camel-families:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [CAMEL]
+    stages: [{target: 2, xp-reward: 225, target-description: 'Išveisti 2 kupranugariukus'}, {target: 4, xp-reward: 450, target-description: 'Išveisti 4 kupranugariukus'}, {target: 8, xp-reward: 900, target-description: 'Išveisti 8 kupranugariukus'}]
+    display: {name: '&6&lDykumos karavanas', description: '&7Veisk kupranugarius naudodamas kaktusus.', icon: CACTUS, accent: '&6'}
+  shepherd-cat-taming:
+    profession: shepherd
+    type: TAME_ENTITY
+    materials: [CAT]
+    stages: [{target: 2, xp-reward: 150, target-description: 'Prisijaukinti 2 kates'}, {target: 4, xp-reward: 300, target-description: 'Prisijaukinti 4 kates'}, {target: 8, xp-reward: 600, target-description: 'Prisijaukinti 8 kates'}]
+    display: {name: '&6&lKaimo kačių draugas', description: '&7Surask ir prisijaukink laukines kates su žalia žuvimi.', icon: SALMON, accent: '&6'}
+  shepherd-parrot-taming:
+    profession: shepherd
+    type: TAME_ENTITY
+    materials: [PARROT]
+    stages: [{target: 1, xp-reward: 150, target-description: 'Prisijaukinti 1 papūgą'}, {target: 3, xp-reward: 300, target-description: 'Prisijaukinti 3 papūgas'}, {target: 6, xp-reward: 600, target-description: 'Prisijaukinti 6 papūgas'}]
+    display: {name: '&6&lDžiunglių bičiuliai', description: '&7Keliauk į džiungles ir jaukink papūgas sėklomis.', icon: WHEAT_SEEDS, accent: '&6'}
+  shepherd-horse-taming:
+    profession: shepherd
+    type: TAME_ENTITY
+    materials: [HORSE]
+    stages: [{target: 2, xp-reward: 175, target-description: 'Prisijaukinti 2 arklius'}, {target: 4, xp-reward: 350, target-description: 'Prisijaukinti 4 arklius'}, {target: 8, xp-reward: 700, target-description: 'Prisijaukinti 8 arklius'}]
+    display: {name: '&6&lLaukinių žirgų draugas', description: '&7Prisijaukink laukinius arklius ant jų jodamas.', icon: SADDLE, accent: '&6'}
+  shepherd-donkey-taming:
+    profession: shepherd
+    type: TAME_ENTITY
+    materials: [DONKEY]
+    stages: [{target: 1, xp-reward: 150, target-description: 'Prisijaukinti 1 asilą'}, {target: 3, xp-reward: 300, target-description: 'Prisijaukinti 3 asilus'}, {target: 6, xp-reward: 600, target-description: 'Prisijaukinti 6 asilus'}]
+    display: {name: '&6&lPatikimi nešikai', description: '&7Surask ir prisijaukink laukinius asilus.', icon: CHEST, accent: '&6'}
+  shepherd-llama-taming:
+    profession: shepherd
+    type: TAME_ENTITY
+    materials: [LLAMA, TRADER_LLAMA]
+    stages: [{target: 1, xp-reward: 175, target-description: 'Prisijaukinti 1 lamą'}, {target: 3, xp-reward: 350, target-description: 'Prisijaukinti 3 lamas'}, {target: 6, xp-reward: 700, target-description: 'Prisijaukinti 6 lamas'}]
+    display: {name: '&6&lKaravano vedlys', description: '&7Prisijaukink naujas lamas savo karavanui.', icon: LEAD, accent: '&6'}
+  shepherd-shearing:
+    profession: shepherd
+    type: COLLECT_ITEM
+    materials: [SHEAR_SHEEP]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Nukirpti avis 8 kartus'}, {target: 20, xp-reward: 200, target-description: 'Nukirpti avis 20 kartų'}, {target: 40, xp-reward: 400, target-description: 'Nukirpti avis 40 kartų'}]
+    display: {name: '&6&lAvių kirpimo diena', description: '&7Nukirpk bet kurios spalvos avis. Vienas sėkmingas kirpimas yra vienas veiksmas.', icon: SHEARS, accent: '&6'}
+  shepherd-milking:
+    profession: shepherd
+    type: COLLECT_ITEM
+    materials: [MILK_BUCKET]
+    stages: [{target: 5, xp-reward: 100, target-description: 'Primelžti 5 pieno kibirus'}, {target: 12, xp-reward: 200, target-description: 'Primelžti 12 pieno kibirų'}, {target: 24, xp-reward: 400, target-description: 'Primelžti 24 pieno kibirus'}]
+    display: {name: '&6&lŠviežias pienas', description: '&7Pats pripildyk kibirus melždamas karves arba ožkas.', icon: MILK_BUCKET, accent: '&6'}
+  shepherd-eggs:
+    profession: shepherd
+    type: COLLECT_ITEM
+    materials: [EGG]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 kiaušinius'}, {target: 20, xp-reward: 200, target-description: 'Surinkti 20 kiaušinių'}, {target: 40, xp-reward: 400, target-description: 'Surinkti 40 kiaušinių'}]
+    display: {name: '&6&lVištidės derlius', description: '&7Surink vištų padėtus kiaušinius. Žaidėjų išmesti daiktai neskaičiuojami.', icon: EGG, accent: '&6'}
+  shepherd-hay-reserves:
+    profession: shepherd
+    type: CRAFT_ITEM
+    materials: [HAY_BLOCK]
+    stages: [{target: 4, xp-reward: 100, target-description: 'Pagaminti 4 šieno blokus'}, {target: 12, xp-reward: 200, target-description: 'Pagaminti 12 šieno blokų'}, {target: 24, xp-reward: 400, target-description: 'Pagaminti 24 šieno blokus'}]
+    display: {name: '&6&lPašaro atsargos', description: '&7Gamink šieno blokus gyvūnų pašaro atsargoms.', icon: HAY_BLOCK, accent: '&6'}
+  shepherd-leads:
+    profession: shepherd
+    type: CRAFT_ITEM
+    materials: [LEAD]
+    stages: [{target: 2, xp-reward: 100, target-description: 'Pagaminti 2 pavadėlius'}, {target: 6, xp-reward: 200, target-description: 'Pagaminti 6 pavadėlius'}, {target: 12, xp-reward: 400, target-description: 'Pagaminti 12 pavadėlių'}]
+    display: {name: '&6&lPasirengimas kelionei', description: '&7Gamink pavadėlius gyvūnams saugiai vesti.', icon: LEAD, accent: '&6'}
+  shepherd-paddock-fences:
+    profession: shepherd
+    type: CRAFT_ITEM
+    materials: [OAK_FENCE, BIRCH_FENCE, SPRUCE_FENCE, JUNGLE_FENCE, ACACIA_FENCE, DARK_OAK_FENCE, MANGROVE_FENCE, CHERRY_FENCE, PALE_OAK_FENCE, BAMBOO_FENCE, CRIMSON_FENCE, WARPED_FENCE]
+    stages: [{target: 16, xp-reward: 100, target-description: 'Pagaminti 16 tvorų'}, {target: 32, xp-reward: 200, target-description: 'Pagaminti 32 tvoras'}, {target: 64, xp-reward: 400, target-description: 'Pagaminti 64 tvoras'}]
+    display: {name: '&6&lSaugūs aptvarai', description: '&7Gamink bet kurios medienos tvoras savo gyvūnų aptvarams.', icon: OAK_FENCE, accent: '&6'}
+  alchemist-rituals:
+    profession: alchemist
+    type: ENCHANT_ITEM
+    materials: [RITUAL]
+    stages: [{target: 3, xp-reward: 150, target-description: 'Sėkmingai atlikti 3 runų ritualus'}, {target: 6, xp-reward: 300, target-description: 'Sėkmingai atlikti 6 runų ritualus'}, {target: 12, xp-reward: 600, target-description: 'Sėkmingai atlikti 12 runų ritualų'}]
+    commands: []
+    display: {name: '&b&lEliksyrininko misija &8▪ &fRunų tyrimai', description: '&7Prie lecterno atkartok runų seką ir užbaik ritualą.', icon: LECTERN, accent: '&b'}
+  shepherd-animal-care:
+    profession: shepherd
+    type: COLLECT_ITEM
+    materials: [ANIMAL_CARE]
+    stages: [{target: 6, xp-reward: 100, target-description: 'Pagydyti gyvūnus 6 kartus'}, {target: 12, xp-reward: 200, target-description: 'Pagydyti gyvūnus 12 kartų'}, {target: 24, xp-reward: 400, target-description: 'Pagydyti gyvūnus 24 kartus'}]
+    commands: []
+    display: {name: '&6&lPiemens misija &8▪ &fRūpestinga priežiūra', description: '&7Nuo 5 lygio gydyk sužeistus atrakintus žolėdžius: pritūpk ir spausk su kviečiais. Tam pačiam gyvūnui kas 60 s.', icon: WHEAT, accent: '&6'}
+  alchemist-bottles:
+    profession: alchemist
+    type: CRAFT_ITEM
+    materials: [GLASS_BOTTLE]
+    stages: [{target: 12, xp-reward: 100, target-description: 'Pagaminti 12 buteliukų'}, {target: 24, xp-reward: 200, target-description: 'Pagaminti 24 buteliukus'}, {target: 48, xp-reward: 400, target-description: 'Pagaminti 48 buteliukus'}]
+    commands: []
+    display: {name: '&b&lEliksyrininko misija &8▪ &fLaboratorijos indai', description: '&7Gamink buteliukus būsimiems eliksyrams.', icon: GLASS_BOTTLE, accent: '&b'}
+  alchemist-reagents:
+    profession: alchemist
+    type: CRAFT_ITEM
+    materials: [BLAZE_POWDER, MAGMA_CREAM]
+    stages: [{target: 8, xp-reward: 125, target-description: 'Pagaminti 8 reagentus'}, {target: 16, xp-reward: 250, target-description: 'Pagaminti 16 reagentų'}, {target: 32, xp-reward: 500, target-description: 'Pagaminti 32 reagentus'}]
+    commands: []
+    display: {name: '&b&lEliksyrininko misija &8▪ &fReagentų atsargos', description: '&7Gamink liepsnų miltelius arba magmos kremą.', icon: BLAZE_POWDER, accent: '&b'}
+  alchemist-glass:
+    profession: alchemist
+    type: SMELT_ITEM
+    materials: [GLASS]
+    stages: [{target: 16, xp-reward: 100, target-description: 'Išlydyti 16 stiklo blokų'}, {target: 32, xp-reward: 200, target-description: 'Išlydyti 32 stiklo blokus'}, {target: 64, xp-reward: 400, target-description: 'Išlydyti 64 stiklo blokus'}]
+    commands: []
+    display: {name: '&b&lEliksyrininko misija &8▪ &fLaboratorijos stiklas', description: '&7Išlydyk smėlį ir pasiimk stiklą iš krosnies.', icon: GLASS, accent: '&b'}
+  alchemist-hunting:
+    profession: alchemist
+    type: KILL_ENTITY
+    materials: [SPIDER, CAVE_SPIDER, BLAZE, WITCH, CREEPER, SLIME, MAGMA_CUBE]
+    stages: [{target: 12, xp-reward: 150, target-description: 'Nugalėti 12 reagentų monstrų'}, {target: 24, xp-reward: 300, target-description: 'Nugalėti 24 reagentų monstrus'}, {target: 48, xp-reward: 600, target-description: 'Nugalėti 48 reagentų monstrus'}]
+    commands: []
+    display: {name: '&b&lEliksyrininko misija &8▪ &fReagentų medžioklė', description: '&7Medžiok vorus, liepsnas, raganas, creeperius, gleives ir magmos kubus.', icon: SPIDER_EYE, accent: '&b'}
+  farmer-wheat-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [WHEAT]
+    stages: [{target: 20, xp-reward: 100, target-description: 'Nuskinti 20 kviečių'}, {target: 32, xp-reward: 200, target-description: 'Nuskinti 32 kviečius'}, {target: 64, xp-reward: 400, target-description: 'Nuskinti 64 kviečius'}, {target: 128, xp-reward: 800, target-description: 'Nuskinti 128 kviečius'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eKviečių derlius', description: '&7Nuimk prinokusį kviečių derlių.', target: 'Nuskinti 20 kviečių', icon: WHEAT, accent: '&a'}
+  farmer-carrot-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [CARROTS]
+    stages: [{target: 20, xp-reward: 100, target-description: 'Nuskinti 20 morkų'}, {target: 32, xp-reward: 200, target-description: 'Nuskinti 32 morkas'}, {target: 64, xp-reward: 400, target-description: 'Nuskinti 64 morkas'}, {target: 128, xp-reward: 800, target-description: 'Nuskinti 128 morkas'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eMorkų derlius', description: '&7Nuimk prinokusių morkų derlių.', target: 'Nuskinti 20 morkų', icon: CARROT, accent: '&a'}
+  farmer-potato-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [POTATOES]
+    stages: [{target: 20, xp-reward: 100, target-description: 'Nuskinti 20 bulvių'}, {target: 32, xp-reward: 200, target-description: 'Nuskinti 32 bulves'}, {target: 64, xp-reward: 400, target-description: 'Nuskinti 64 bulves'}, {target: 128, xp-reward: 800, target-description: 'Nuskinti 128 bulves'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eBulvių derlius', description: '&7Nuimk prinokusių bulvių derlių.', target: 'Nuskinti 20 bulvių', icon: POTATO, accent: '&a'}
+  farmer-beetroot-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [BEETROOTS]
+    stages: [{target: 20, xp-reward: 100, target-description: 'Nuskinti 20 burokėlių'}, {target: 32, xp-reward: 200, target-description: 'Nuskinti 32 burokėlius'}, {target: 64, xp-reward: 400, target-description: 'Nuskinti 64 burokėlius'}, {target: 128, xp-reward: 800, target-description: 'Nuskinti 128 burokėlius'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eBurokėlių derlius', description: '&7Nuimk prinokusių burokėlių derlių.', target: 'Nuskinti 20 burokėlių', icon: BEETROOT, accent: '&a'}
+  farmer-sugar-cane-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [SUGAR_CANE]
+    stages: [{target: 32, xp-reward: 150, target-description: 'Nuskinti 32 cukranendres'}, {target: 64, xp-reward: 300, target-description: 'Nuskinti 64 cukranendres'}, {target: 128, xp-reward: 600, target-description: 'Nuskinti 128 cukranendres'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eCukranendrių derlius', description: '&7Surink užaugusias cukranendres.', target: 'Nuskinti 32 cukranendres', icon: SUGAR_CANE, accent: '&a'}
+  farmer-melon-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [MELON]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Nuskinti 16 melionų'}, {target: 32, xp-reward: 300, target-description: 'Nuskinti 32 melionus'}, {target: 64, xp-reward: 600, target-description: 'Nuskinti 64 melionus'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eMelionų derlius', description: '&7Nuskink prinokusius melionus.', target: 'Nuskinti 16 melionų', icon: MELON_SLICE, accent: '&a'}
+  farmer-cocoa-harvest:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [COCOA]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Nuskinti 16 kakavos pupelių'}, {target: 32, xp-reward: 300, target-description: 'Nuskinti 32 kakavos pupeles'}, {target: 64, xp-reward: 600, target-description: 'Nuskinti 64 kakavos pupeles'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eKakavos pupelės', description: '&7Nuskink subrendusias kakavos pupeles.', target: 'Nuskinti 16 kakavos pupelių', icon: COCOA_BEANS, accent: '&a'}
+  farmer-milk-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [MILK_BUCKET]
+    stages: [{target: 5, xp-reward: 100, target-description: 'Surinkti 5 pieno kibirus'}, {target: 15, xp-reward: 250, target-description: 'Surinkti 15 pieno kibirų'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &ePieno atsargos', description: '&7Surink pieno kibirus savo ūkiui.', target: 'Surinkti 5 pieno kibirus', icon: MILK_BUCKET, accent: '&a'}
+  farmer-egg-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [EGG]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 kiaušinius'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 kiaušinių'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 kiaušinius'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eKiaušinių krepšys', description: '&7Surink vištų padėtus kiaušinius.', target: 'Surinkti 8 kiaušinius', icon: EGG, accent: '&a'}
+  farmer-wool-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [WHITE_WOOL]
+    stages: [{target: 16, xp-reward: 100, target-description: 'Surinkti 16 vilnos'}, {target: 32, xp-reward: 200, target-description: 'Surinkti 32 vilnos'}, {target: 64, xp-reward: 400, target-description: 'Surinkti 64 vilnos'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eVilnos atsargos', description: '&7Surink vilnos iš savo ūkio.', target: 'Surinkti 16 vilnos', icon: WHITE_WOOL, accent: '&a'}
+  farmer-leather-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [LEATHER]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 odas'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 odų'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 odas'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eOdų atsargos', description: '&7Surink odas iš savo ūkio.', target: 'Surinkti 8 odas', icon: LEATHER, accent: '&a'}
+  farmer-beef-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [BEEF]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 žalios jautienos'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 žalios jautienos'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 žalios jautienos'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eJautienos atsargos', description: '&7Surink žalios jautienos atsargų.', target: 'Surinkti 8 žalios jautienos', icon: BEEF, accent: '&a'}
+  farmer-pork-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [PORKCHOP]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 žalios kiaulienos'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 žalios kiaulienos'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 žalios kiaulienos'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eKiaulienos atsargos', description: '&7Surink žalios kiaulienos atsargų.', target: 'Surinkti 8 žalios kiaulienos', icon: PORKCHOP, accent: '&a'}
+  farmer-chicken-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [CHICKEN]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 žalios vištienos'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 žalios vištienos'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 žalios vištienos'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eVištienos atsargos', description: '&7Surink žalios vištienos atsargų.', target: 'Surinkti 8 žalios vištienos', icon: CHICKEN, accent: '&a'}
+  farmer-mutton-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [MUTTON]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Surinkti 8 žalios avienos'}, {target: 16, xp-reward: 200, target-description: 'Surinkti 16 žalios avienos'}, {target: 32, xp-reward: 400, target-description: 'Surinkti 32 žalios avienos'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eAvienos atsargos', description: '&7Surink žalios avienos atsargų.', target: 'Surinkti 8 žalios avienos', icon: MUTTON, accent: '&a'}
+  farmer-honey-bottle-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [HONEY_BOTTLE]
+    stages: [{target: 10, xp-reward: 150, target-description: 'Surinkti 10 medaus buteliukų'}, {target: 20, xp-reward: 300, target-description: 'Surinkti 20 medaus buteliukų'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eMedaus buteliukai', description: '&7Surink medaus buteliukus iš savo avilių.', target: 'Surinkti 10 medaus buteliukų', icon: HONEY_BOTTLE, accent: '&a'}
+  farmer-honeycomb-collection:
+    profession: farmer
+    type: COLLECT_ITEM
+    materials: [HONEYCOMB]
+    stages: [{target: 10, xp-reward: 150, target-description: 'Surinkti 10 korių'}, {target: 20, xp-reward: 300, target-description: 'Surinkti 20 korių'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eBičių koriai', description: '&7Surink korius iš savo avilių.', target: 'Surinkti 10 korių', icon: HONEYCOMB, accent: '&a'}
+  farmer-honey-block-crafting:
+    profession: farmer
+    type: CRAFT_ITEM
+    materials: [HONEY_BLOCK]
+    target: 20
+    xp-reward: 500
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eMedaus blokai', description: '&7Pagamink medaus blokų iš surinktų buteliukų.', target: 'Pagaminti 20 medaus blokų', icon: HONEY_BLOCK, accent: '&a'}
+  farmer-chicken-breeding:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [CHICKEN]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Subreedinti 6 vištas'}, {target: 12, xp-reward: 300, target-description: 'Subreedinti 12 vištų'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eVištų ūkis', description: '&7Subreedink vištas savo ūkyje.', target: 'Subreedinti 6 vištas', icon: CHICKEN_SPAWN_EGG, accent: '&a'}
+  farmer-sheep-breeding:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [SHEEP]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Subreedinti 6 avis'}, {target: 12, xp-reward: 300, target-description: 'Subreedinti 12 avių'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eAvių ūkis', description: '&7Subreedink avis savo ūkyje.', target: 'Subreedinti 6 avis', icon: SHEEP_SPAWN_EGG, accent: '&a'}
+  farmer-cow-breeding:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [COW]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Subreedinti 6 karves'}, {target: 12, xp-reward: 300, target-description: 'Subreedinti 12 karvių'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eKarvių ūkis', description: '&7Subreedink karves savo ūkyje.', target: 'Subreedinti 6 karves', icon: COW_SPAWN_EGG, accent: '&a'}
+  farmer-pig-breeding:
+    profession: shepherd
+    type: BREED_ENTITY
+    materials: [PIG]
+    stages: [{target: 6, xp-reward: 150, target-description: 'Subreedinti 6 kiaules'}, {target: 12, xp-reward: 300, target-description: 'Subreedinti 12 kiaulių'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eKiaulių ūkis', description: '&7Subreedink kiaules savo ūkyje.', target: 'Subreedinti 6 kiaules', icon: PIG_SPAWN_EGG, accent: '&a'}
+  farmer-farm-animal-hunt:
+    profession: farmer
+    type: KILL_ENTITY
+    materials: [CHICKEN, PIG, SHEEP, COW]
+    stages: [{target: 12, xp-reward: 200, target-description: 'Nužudyti 12 ūkio gyvūnų'}, {target: 24, xp-reward: 400, target-description: 'Nužudyti 24 ūkio gyvūnus'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eŪkio atsargos', description: '&7Nužudyk vištas, kiaules, avis arba karves.', target: 'Nužudyti 12 ūkio gyvūnų', icon: IRON_SWORD, accent: '&a'}
+  farmer-food-tasting:
+    profession: farmer
+    type: EAT_FOOD
+    materials: [FOOD]
+    stages: [{target: 15, xp-reward: 150, target-description: 'Suvalgyti 15 maisto produktų'}, {target: 25, xp-reward: 300, target-description: 'Suvalgyti 25 maisto produktus'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eŪkininko pietūs', description: '&7Suvalgyk bet kokį maistą.', target: 'Suvalgyti 15 maisto produktų', icon: BREAD, accent: '&a'}
+  farmer-wolf-taming:
+    profession: shepherd
+    type: TAME_ENTITY
+    materials: [WOLF]
+    stages: [{target: 2, xp-reward: 200, target-description: 'Prisijaukinti 2 šunis'}, {target: 4, xp-reward: 400, target-description: 'Prisijaukinti 4 šunis'}, {target: 6, xp-reward: 600, target-description: 'Prisijaukinti 6 šunis'}]
+    commands: []
+    display: {name: '&a&lŪkininko užduotis &8▪ &eIštikimi draugai', description: '&7Prisijaukink laukinius vilkus.', target: 'Prisijaukinti 2 šunis', icon: BONE, accent: '&a'}
+  blacksmith-iron:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [IRON_ORE, DEEPSLATE_IRON_ORE]
+    stages: [{target: 32, xp-reward: 200, target-description: 'Iškasti 32 geležies rūdas'}, {target: 64, xp-reward: 400, target-description: 'Iškasti 64 geležies rūdas'}, {target: 128, xp-reward: 800, target-description: 'Iškasti 128 geležies rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eGeležies rūda', description: '&7Iškask geležies rūdą kalvio dirbtuvei.', target: 'Iškasti 32 geležies rūdas', icon: IRON_ORE, accent: '&8'}
+  enchanter-first-enchantments:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 5
+    xp-reward: 100
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &ePirmieji užbūrimai I', description: '&7Užburk daiktus prie užbūrimo stalo.', target: 'Užburti 5 daiktus', icon: ENCHANTING_TABLE, accent: '&5'}
+  enchanter-first-enchantments-2:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 10
+    xp-reward: 200
+    requires: enchanter-first-enchantments
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &ePirmieji užbūrimai II', description: '&7Tęsk užbūrimus prie užbūrimo stalo.', target: 'Užburti 10 daiktų', icon: ENCHANTING_TABLE, accent: '&5'}
+  enchanter-first-enchantments-3:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 20
+    xp-reward: 400
+    requires: enchanter-first-enchantments-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &ePirmieji užbūrimai III', description: '&7Užbaik pirmųjų užbūrimų mokymą.', target: 'Užburti 20 daiktų', icon: ENCHANTING_TABLE, accent: '&5'}
+  enchanter-arcane-library:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 16
+    xp-reward: 150
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eArkaninė biblioteka I', description: '&7Sukurk užburtų daiktų savo magijos kolekcijai.', target: 'Užburti 16 daiktų', icon: ENCHANTED_BOOK, accent: '&5'}
+  enchanter-arcane-library-2:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 32
+    xp-reward: 300
+    requires: enchanter-arcane-library
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eArkaninė biblioteka II', description: '&7Papildyk magijos kolekciją užburtais daiktais.', target: 'Užburti 32 daiktus', icon: ENCHANTED_BOOK, accent: '&5'}
+  enchanter-arcane-library-3:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 64
+    xp-reward: 600
+    requires: enchanter-arcane-library-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eArkaninė biblioteka III', description: '&7Užbaik magijos kolekcijos plėtrą.', target: 'Užburti 64 daiktus', icon: ENCHANTED_BOOK, accent: '&5'}
+  enchanter-potion-brewing:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [POTION]
+    target: 9
+    xp-reward: 100
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eEliksyrų katilas I', description: '&7Virk paprastus eliksyrus alchemijos stende.', target: 'Išvirti 9 paprastus eliksyrus', icon: POTION, accent: '&5'}
+  enchanter-potion-brewing-2:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [POTION]
+    target: 18
+    xp-reward: 200
+    requires: enchanter-potion-brewing
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eEliksyrų katilas II', description: '&7Tęsk paprastų eliksyrų virimą.', target: 'Išvirti 18 paprastų eliksyrų', icon: POTION, accent: '&5'}
+  enchanter-potion-brewing-3:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [POTION]
+    target: 36
+    xp-reward: 400
+    requires: enchanter-potion-brewing-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eEliksyrų katilas III', description: '&7Užbaik paprastų eliksyrų virimo seriją.', target: 'Išvirti 36 paprastus eliksyrus', icon: POTION, accent: '&5'}
+  enchanter-splash-brewing:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [SPLASH_POTION]
+    target: 6
+    xp-reward: 125
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamoji alchemija I', description: '&7Virk sprogstamuosius eliksyrus metimui.', target: 'Išvirti 6 sprogstamuosius eliksyrus', icon: SPLASH_POTION, accent: '&5'}
+  enchanter-splash-brewing-2:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [SPLASH_POTION]
+    target: 12
+    xp-reward: 250
+    requires: enchanter-splash-brewing
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamoji alchemija II', description: '&7Tęsk sprogstamųjų eliksyrų virimą.', target: 'Išvirti 12 sprogstamųjų eliksyrų', icon: SPLASH_POTION, accent: '&5'}
+  enchanter-splash-brewing-3:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [SPLASH_POTION]
+    target: 24
+    xp-reward: 500
+    requires: enchanter-splash-brewing-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamoji alchemija III', description: '&7Užbaik sprogstamosios alchemijos seriją.', target: 'Išvirti 24 sprogstamuosius eliksyrus', icon: SPLASH_POTION, accent: '&5'}
+  enchanter-spider-hunt:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [SPIDER, CAVE_SPIDER]
+    target: 12
+    xp-reward: 150
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eNakties medžioklė I', description: '&7Nužudyk vorus ir surink tamsiosios alchemijos medžiagas.', target: 'Nužudyti 12 vorų', icon: SPIDER_EYE, accent: '&5'}
+  enchanter-spider-hunt-2:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [SPIDER, CAVE_SPIDER]
+    target: 24
+    xp-reward: 300
+    requires: enchanter-spider-hunt
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eNakties medžioklė II', description: '&7Tęsk vorų medžioklę alchemijos medžiagoms.', target: 'Nužudyti 24 vorus', icon: SPIDER_EYE, accent: '&5'}
+  enchanter-spider-hunt-3:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [SPIDER, CAVE_SPIDER]
+    target: 48
+    xp-reward: 600
+    requires: enchanter-spider-hunt-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eNakties medžioklė III', description: '&7Užbaik vorų medžioklės seriją.', target: 'Nužudyti 48 vorus', icon: SPIDER_EYE, accent: '&5'}
+  enchanter-spider-eye-collection:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [SPIDER_EYE]
+    target: 8
+    xp-reward: 125
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eNuodingas regėjimas I', description: '&7Surink vorų akis būsimiems eliksyrams.', target: 'Surinkti 8 vorų akis', icon: SPIDER_EYE, accent: '&5'}
+  enchanter-spider-eye-collection-2:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [SPIDER_EYE]
+    target: 16
+    xp-reward: 250
+    requires: enchanter-spider-eye-collection
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eNuodingas regėjimas II', description: '&7Papildyk alchemijos atsargas vorų akimis.', target: 'Surinkti 16 vorų akių', icon: SPIDER_EYE, accent: '&5'}
+  enchanter-spider-eye-collection-3:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [SPIDER_EYE]
+    target: 32
+    xp-reward: 500
+    requires: enchanter-spider-eye-collection-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eNuodingas regėjimas III', description: '&7Užbaik vorų akių rinkimo seriją.', target: 'Surinkti 32 vorų akis', icon: SPIDER_EYE, accent: '&5'}
+  enchanter-gunpowder-collection:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [GUNPOWDER]
+    target: 16
+    xp-reward: 150
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamoji esencija I', description: '&7Surink paraką sprogstamiesiems eliksyrams.', target: 'Surinkti 16 parako', icon: GUNPOWDER, accent: '&5'}
+  enchanter-gunpowder-collection-2:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [GUNPOWDER]
+    target: 32
+    xp-reward: 300
+    requires: enchanter-gunpowder-collection
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamoji esencija II', description: '&7Papildyk parako atsargas metamiems eliksyrams.', target: 'Surinkti 32 parako', icon: GUNPOWDER, accent: '&5'}
+  enchanter-gunpowder-collection-3:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [GUNPOWDER]
+    target: 64
+    xp-reward: 600
+    requires: enchanter-gunpowder-collection-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamoji esencija III', description: '&7Užbaik parako rinkimo seriją.', target: 'Surinkti 64 parako', icon: GUNPOWDER, accent: '&5'}
+  enchanter-creeper-hunt:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [CREEPER]
+    target: 12
+    xp-reward: 150
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamųjų medžiagų medžioklė I', description: '&7Nužudyk creeperius ir pasirūpink parako atsargomis.', target: 'Nužudyti 12 creeperių', icon: GUNPOWDER, accent: '&5'}
+  enchanter-creeper-hunt-2:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [CREEPER]
+    target: 24
+    xp-reward: 300
+    requires: enchanter-creeper-hunt
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamųjų medžiagų medžioklė II', description: '&7Tęsk creeperių medžioklę.', target: 'Nužudyti 24 creeperius', icon: GUNPOWDER, accent: '&5'}
+  enchanter-creeper-hunt-3:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [CREEPER]
+    target: 48
+    xp-reward: 600
+    requires: enchanter-creeper-hunt-2
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eSprogstamųjų medžiagų medžioklė III', description: '&7Užbaik creeperių medžioklės seriją.', target: 'Nužudyti 48 creeperius', icon: GUNPOWDER, accent: '&5'}
+  enchanter-redstone-collection:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [REDSTONE]
+    stages: [{target: 32, xp-reward: 150, target-description: 'Surinkti 32 raudonąsias dulkes'}, {target: 64, xp-reward: 300, target-description: 'Surinkti 64 raudonąsias dulkes'}, {target: 128, xp-reward: 600, target-description: 'Surinkti 128 raudonąsias dulkes'}]
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eMagijos dulkės', description: '&7Surink raudonąsias dulkes magiškiems eksperimentams.', target: 'Surinkti 32 raudonąsias dulkes', icon: REDSTONE, accent: '&5'}
+  enchanter-lapis-collection:
+    profession: enchanter
+    type: COLLECT_ITEM
+    materials: [LAPIS_LAZULI]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Surinkti 16 lazurito'}, {target: 32, xp-reward: 300, target-description: 'Surinkti 32 lazuritus'}, {target: 64, xp-reward: 600, target-description: 'Surinkti 64 lazuritus'}]
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eUžbūrimo lazuritas', description: '&7Surink lazuritą daiktų užbūrimams.', target: 'Surinkti 16 lazurito', icon: LAPIS_LAZULI, accent: '&5'}
+  enchanter-witch-hunt:
+    profession: enchanter
+    type: KILL_ENTITY
+    materials: [WITCH]
+    stages: [{target: 6, xp-reward: 175, target-description: 'Nužudyti 6 raganas'}, {target: 12, xp-reward: 350, target-description: 'Nužudyti 12 raganų'}, {target: 24, xp-reward: 700, target-description: 'Nužudyti 24 raganas'}]
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eRaganų medžioklė', description: '&7Nugalėk raganas ir surink jų paliktas alchemijos medžiagas.', target: 'Nužudyti 6 raganas', icon: GLASS_BOTTLE, accent: '&5'}
+  enchanter-fermented-spider-eye-crafting:
+    profession: alchemist
+    type: CRAFT_ITEM
+    materials: [FERMENTED_SPIDER_EYE]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Pagaminti 8 fermentuotas vorų akis'}, {target: 16, xp-reward: 300, target-description: 'Pagaminti 16 fermentuotų vorų akių'}, {target: 32, xp-reward: 600, target-description: 'Pagaminti 32 fermentuotas vorų akis'}]
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eRūgšti esencija', description: '&7Pagamink fermentuotas vorų akis savo alchemijos atsargoms.', target: 'Pagaminti 8 fermentuotas vorų akis', icon: FERMENTED_SPIDER_EYE, accent: '&5'}
+  enchanter-master-alchemist:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [POTION, SPLASH_POTION, LINGERING_POTION]
+    stages: [{target: 18, xp-reward: 200, target-description: 'Išvirti 18 eliksyrų'}, {target: 36, xp-reward: 400, target-description: 'Išvirti 36 eliksyrus'}, {target: 72, xp-reward: 800, target-description: 'Išvirti 72 eliksyrus'}]
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eMeistro laboratorija', description: '&7Virk bet kokio tipo eliksyrus ir tobulink alchemiją.', target: 'Išvirti 18 eliksyrų', icon: BREWING_STAND, accent: '&5'}
+  baker-bread:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [BREAD]
+    stages: [{target: 8, xp-reward: 100, target-description: 'Pagaminti 8 duonas'}, {target: 16, xp-reward: 200, target-description: 'Pagaminti 16 duonų'}, {target: 32, xp-reward: 400, target-description: 'Pagaminti 32 duonas'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eŠviežia duona', description: '&7Pagamink šviežios duonos.', target: 'Pagaminti 8 duonas', icon: BREAD, accent: '&6'}
+  baker-cake:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [CAKE]
+    stages: [{target: 2, xp-reward: 100, target-description: 'Pagaminti 2 tortus'}, {target: 8, xp-reward: 200, target-description: 'Pagaminti 8 tortus'}, {target: 16, xp-reward: 400, target-description: 'Pagaminti 16 tortų'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eTortų kepimas', description: '&7Pagamink šventinių tortų.', target: 'Pagaminti 2 tortus', icon: CAKE, accent: '&6'}
+  baker-cookies:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [COOKIE]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Pagaminti 10 sausainių'}, {target: 25, xp-reward: 250, target-description: 'Pagaminti 25 sausainius'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eSausainių partija', description: '&7Pagamink saldžių sausainių.', target: 'Pagaminti 10 sausainių', icon: COOKIE, accent: '&6'}
+  baker-pumpkin-pie:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [PUMPKIN_PIE]
+    stages: [{target: 5, xp-reward: 100, target-description: 'Pagaminti 5 moliūgų pyragus'}, {target: 10, xp-reward: 200, target-description: 'Pagaminti 10 moliūgų pyragų'}, {target: 15, xp-reward: 300, target-description: 'Pagaminti 15 moliūgų pyragų'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eMoliūgų pyragai', description: '&7Pagamink moliūgų pyragų.', target: 'Pagaminti 5 moliūgų pyragus', icon: PUMPKIN_PIE, accent: '&6'}
+  baker-sugar:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [SUGAR]
+    stages: [{target: 32, xp-reward: 150, target-description: 'Pagaminti 32 cukraus'}, {target: 64, xp-reward: 300, target-description: 'Pagaminti 64 cukraus'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eCukraus atsargos', description: '&7Paruošk cukraus saldumynams.', target: 'Pagaminti 32 cukraus', icon: SUGAR, accent: '&6'}
+  baker-cooked-beef:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_BEEF]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Iškepti 16 jautienos'}, {target: 32, xp-reward: 300, target-description: 'Iškepti 32 jautienos'}, {target: 64, xp-reward: 600, target-description: 'Iškepti 64 jautienos'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKepta jautiena', description: '&7Iškepk sočios jautienos.', target: 'Iškepti 16 jautienos', icon: COOKED_BEEF, accent: '&6'}
+  baker-cooked-pork:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_PORKCHOP]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Iškepti 16 kiaulienos'}, {target: 32, xp-reward: 300, target-description: 'Iškepti 32 kiaulienos'}, {target: 64, xp-reward: 600, target-description: 'Iškepti 64 kiaulienos'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKepta kiauliena', description: '&7Iškepk sočios kiaulienos.', target: 'Iškepti 16 kiaulienos', icon: COOKED_PORKCHOP, accent: '&6'}
+  baker-cooked-chicken:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_CHICKEN]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Iškepti 16 vištienos'}, {target: 32, xp-reward: 300, target-description: 'Iškepti 32 vištienos'}, {target: 64, xp-reward: 600, target-description: 'Iškepti 64 vištienos'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKepta vištiena', description: '&7Iškepk vištienos.', target: 'Iškepti 16 vištienos', icon: COOKED_CHICKEN, accent: '&6'}
+  baker-cooked-potato:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [BAKED_POTATO]
+    stages: [{target: 16, xp-reward: 150, target-description: 'Iškepti 16 bulvių'}, {target: 32, xp-reward: 300, target-description: 'Iškepti 32 bulves'}, {target: 64, xp-reward: 600, target-description: 'Iškepti 64 bulves'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKeptos bulvės', description: '&7Iškepk bulvių atsargų.', target: 'Iškepti 16 bulvių', icon: BAKED_POTATO, accent: '&6'}
+  baker-any-meat:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_BEEF, COOKED_PORKCHOP, COOKED_CHICKEN, COOKED_MUTTON, COOKED_RABBIT]
+    stages: [{target: 50, xp-reward: 250, target-description: 'Iškepti 50 bet kokios mėsos'}, {target: 100, xp-reward: 500, target-description: 'Iškepti 100 bet kokios mėsos'}, {target: 150, xp-reward: 750, target-description: 'Iškepti 150 bet kokios mėsos'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eMėsos puota', description: '&7Iškepk bet kokios rūšies mėsos.', target: 'Iškepti 50 bet kokios mėsos', icon: COOKED_BEEF, accent: '&6'}
+  baker-sweets:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [CAKE, COOKIE, PUMPKIN_PIE]
+    stages: [{target: 100, xp-reward: 500, target-description: 'Pagaminti 100 tortų, sausainių arba pyragų'}, {target: 150, xp-reward: 750, target-description: 'Pagaminti 150 tortų, sausainių arba pyragų'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eSaldus stalas', description: '&7Gamink tortus, sausainius arba moliūgų pyragus.', target: 'Pagaminti 100 saldumynų', icon: CAKE, accent: '&6'}
+  baker-bread-master:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [BREAD]
+    target: 100
+    xp-reward: 500
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eDuonos meistras', description: '&7Pagamink didelę šviežios duonos partiją.', target: 'Pagaminti 100 duonos', icon: BREAD, accent: '&6'}
+  baker-golden-carrots:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [GOLDEN_CARROT]
+    stages: [{target: 20, xp-reward: 200, target-description: 'Pagaminti 20 auksinių morkų'}, {target: 25, xp-reward: 250, target-description: 'Pagaminti 25 auksines morkas'}, {target: 40, xp-reward: 400, target-description: 'Pagaminti 40 auksinių morkų'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eAuksinės morkos', description: '&7Pagamink vertingų auksinių morkų.', target: 'Pagaminti 20 auksinių morkų', icon: GOLDEN_CARROT, accent: '&6'}
+  baker-golden-apples:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [GOLDEN_APPLE]
+    stages: [{target: 20, xp-reward: 250, target-description: 'Pagaminti 20 auksinių obuolių'}, {target: 25, xp-reward: 300, target-description: 'Pagaminti 25 auksinius obuolius'}, {target: 30, xp-reward: 350, target-description: 'Pagaminti 30 auksinių obuolių'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eAuksiniai obuoliai', description: '&7Pagamink vertingų auksinių obuolių.', target: 'Pagaminti 20 auksinių obuolių', icon: GOLDEN_APPLE, accent: '&6'}
+  baker-golden-dandelions:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [GLISTERING_MELON_SLICE]
+    stages: [{target: 8, xp-reward: 150, target-description: 'Pagaminti 8 žvilgančius melionų griežinėlius'}, {target: 16, xp-reward: 300, target-description: 'Pagaminti 16 žvilgančių melionų griežinėlių'}, {target: 32, xp-reward: 600, target-description: 'Pagaminti 32 žvilgančius melionų griežinėlius'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eŽvilgantys melionai', description: '&7Pagamink žvilgančius melionų griežinėlius.', target: 'Pagaminti 8 žvilgančius melionų griežinėlius', icon: GLISTERING_MELON_SLICE, accent: '&6'}
+  baker-cooked-fish:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_COD, COOKED_SALMON]
+    stages: [{target: 50, xp-reward: 250, target-description: 'Iškepti 50 žuvų'}, {target: 70, xp-reward: 350, target-description: 'Iškepti 70 žuvų'}, {target: 90, xp-reward: 450, target-description: 'Iškepti 90 žuvų'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKepta žuvis', description: '&7Iškepk bet kokios rūšies žuvų.', target: 'Iškepti 50 žuvų', icon: COOKED_COD, accent: '&6'}
+  baker-cooked-cod:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_COD]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Iškepti 10 menkių'}, {target: 25, xp-reward: 250, target-description: 'Iškepti 25 menkes'}, {target: 35, xp-reward: 350, target-description: 'Iškepti 35 menkes'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKepta menkė', description: '&7Iškepk šviežių menkių.', target: 'Iškepti 10 menkių', icon: COOKED_COD, accent: '&6'}
+  baker-cooked-salmon:
+    profession: baker
+    type: SMELT_ITEM
+    materials: [COOKED_SALMON]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Iškepti 10 lašišų'}, {target: 25, xp-reward: 250, target-description: 'Iškepti 25 lašišas'}, {target: 35, xp-reward: 350, target-description: 'Iškepti 35 lašišas'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eKepta lašiša', description: '&7Iškepk šviežių lašišų.', target: 'Iškepti 10 lašišų', icon: COOKED_SALMON, accent: '&6'}
+  baker-food-tasting:
+    profession: baker
+    type: EAT_FOOD
+    materials: [FOOD]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Suvalgyti 10 bet kokio maisto'}, {target: 25, xp-reward: 250, target-description: 'Suvalgyti 25 bet kokio maisto'}]
+    commands: []
+    display: {name: '&6&lKepėjo užduotis &8▪ &eSkonio testas', description: '&7Suvalgyk bet kokį maistą.', target: 'Suvalgyti 10 bet kokio maisto', icon: BREAD, accent: '&6'}
+  merchant-villager-trades:
+    profession: merchant
+    type: TRADE
+    materials: [VILLAGER]
+    stages: [{target: 16, xp-reward: 100, target-description: 'Atlikti 16 prekybų su kaimiečiais'}, {target: 32, xp-reward: 200, target-description: 'Atlikti 32 prekybas su kaimiečiais'}, {target: 64, xp-reward: 400, target-description: 'Atlikti 64 prekybas su kaimiečiais'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &ePrekybos pradžia', description: '&7Prekiauk su kaimiečiais.', target: 'Atlikti 16 prekybų su kaimiečiais', icon: EMERALD, accent: '&e'}
+  merchant-emerald-sales:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [EMERALD]
+    stages: [{target: 20, xp-reward: 100, target-description: 'Uždirbti 20 smaragdų'}, {target: 40, xp-reward: 200, target-description: 'Uždirbti 40 smaragdų'}, {target: 64, xp-reward: 400, target-description: 'Uždirbti 64 smaragdus'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eSmaragdų uždarbis', description: '&7Parduok daiktus kaimiečiams ir gauk smaragdų.', target: 'Uždirbti 20 smaragdų', icon: EMERALD, accent: '&e'}
+  merchant-book-purchases:
+    profession: merchant
+    type: BUY_ITEM
+    materials: [BOOK, ENCHANTED_BOOK]
+    stages: [{target: 20, xp-reward: 150, target-description: 'Nupirkti 20 knygų'}, {target: 40, xp-reward: 300, target-description: 'Nupirkti 40 knygų'}, {target: 60, xp-reward: 450, target-description: 'Nupirkti 60 knygų'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eKnygų kolekcija', description: '&7Pirk knygas iš kaimiečių.', target: 'Nupirkti 20 knygų', icon: BOOK, accent: '&e'}
+  merchant-carrot-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [CARROT]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Išmainyti 10 morkų'}, {target: 16, xp-reward: 200, target-description: 'Išmainyti 16 morkų'}, {target: 32, xp-reward: 400, target-description: 'Išmainyti 32 morkas'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eMorkų sandoris', description: '&7Mainyk morkas su kaimiečiais.', target: 'Išmainyti 10 morkų', icon: CARROT, accent: '&e'}
+  merchant-potato-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [POTATO]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Išmainyti 10 bulvių'}, {target: 16, xp-reward: 200, target-description: 'Išmainyti 16 bulvių'}, {target: 32, xp-reward: 400, target-description: 'Išmainyti 32 bulves'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eBulvių sandoris', description: '&7Mainyk bulves su kaimiečiais.', target: 'Išmainyti 10 bulvių', icon: POTATO, accent: '&e'}
+  merchant-wheat-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [WHEAT]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Išmainyti 10 javų'}, {target: 16, xp-reward: 200, target-description: 'Išmainyti 16 javų'}, {target: 32, xp-reward: 400, target-description: 'Išmainyti 32 javus'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eJavų sandoris', description: '&7Mainyk kviečius su kaimiečiais.', target: 'Išmainyti 10 javų', icon: WHEAT, accent: '&e'}
+  merchant-melon-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [MELON]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Išmainyti 10 melionų'}, {target: 16, xp-reward: 200, target-description: 'Išmainyti 16 melionų'}, {target: 32, xp-reward: 400, target-description: 'Išmainyti 32 melionus'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eMelionų sandoris', description: '&7Mainyk melionus su kaimiečiais.', target: 'Išmainyti 10 melionų', icon: MELON, accent: '&e'}
+  merchant-pumpkin-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [PUMPKIN]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Išmainyti 10 moliūgų'}, {target: 16, xp-reward: 200, target-description: 'Išmainyti 16 moliūgų'}, {target: 32, xp-reward: 400, target-description: 'Išmainyti 32 moliūgus'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eMoliūgų sandoris', description: '&7Mainyk moliūgus su kaimiečiais.', target: 'Išmainyti 10 moliūgų', icon: PUMPKIN, accent: '&e'}
+  merchant-cod-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [COD]
+    stages: [{target: 5, xp-reward: 100, target-description: 'Išmainyti 5 žalias menkes'}, {target: 10, xp-reward: 200, target-description: 'Išmainyti 10 žalių menkių'}, {target: 16, xp-reward: 320, target-description: 'Išmainyti 16 žalių menkių'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eMenkės sandoris', description: '&7Mainyk žalias menkes su kaimiečiais.', target: 'Išmainyti 5 žalias menkes', icon: COD, accent: '&e'}
+  merchant-salmon-trades:
+    profession: merchant
+    type: SELL_ITEM
+    materials: [SALMON]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Išmainyti 10 žalių lašišų'}, {target: 16, xp-reward: 200, target-description: 'Išmainyti 16 žalių lašišų'}, {target: 32, xp-reward: 400, target-description: 'Išmainyti 32 žalias lašišas'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eLašišų sandoris', description: '&7Mainyk žalias lašišas su kaimiečiais.', target: 'Išmainyti 10 žalių lašišų', icon: SALMON, accent: '&e'}
+  merchant-emerald-purchases:
+    profession: merchant
+    type: BUY_ITEM
+    materials: [EMERALD]
+    stages: [{target: 64, xp-reward: 300, target-description: 'Išleisti 64 smaragdus pirkiniams'}, {target: 128, xp-reward: 600, target-description: 'Išleisti 128 smaragdus pirkiniams'}, {target: 192, xp-reward: 900, target-description: 'Išleisti 192 smaragdus pirkiniams'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &eDideli pirkiniai', description: '&7Pirk prekes iš kaimiečių už smaragdus.', target: 'Išleisti 64 smaragdus pirkiniams', icon: EMERALD, accent: '&e'}
+  merchant-food-tasting:
+    profession: merchant
+    type: EAT_FOOD
+    materials: [FOOD]
+    stages: [{target: 10, xp-reward: 100, target-description: 'Suvalgyti 10 maisto produktų'}, {target: 25, xp-reward: 250, target-description: 'Suvalgyti 25 maisto produktus'}]
+    commands: []
+    display: {name: '&e&lPirklio užduotis &8▪ &ePrekybininko pietūs', description: '&7Suvalgyk bet kokį maistą.', target: 'Suvalgyti 10 maisto produktų', icon: BREAD, accent: '&e'}
+  blacksmith-coal:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [COAL_ORE, DEEPSLATE_COAL_ORE]
+    stages: [{target: 20, xp-reward: 150, target-description: 'Iškasti 20 anglies rūdų'}, {target: 40, xp-reward: 300, target-description: 'Iškasti 40 anglies rūdų'}, {target: 128, xp-reward: 650, target-description: 'Iškasti 128 anglies rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eAnglies pradžia', description: '&7Iškask anglies rūdą kalvio žaizdrui.', target: 'Iškasti 20 anglies rūdų', icon: COAL_ORE, accent: '&8'}
+  blacksmith-copper:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [COPPER_ORE, DEEPSLATE_COPPER_ORE]
+    stages: [{target: 32, xp-reward: 200, target-description: 'Iškasti 32 vario rūdas'}, {target: 64, xp-reward: 400, target-description: 'Iškasti 64 vario rūdas'}, {target: 128, xp-reward: 800, target-description: 'Iškasti 128 vario rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eVario pradžia', description: '&7Iškask vario rūdą kalvio dirbtuvei.', target: 'Iškasti 32 vario rūdas', icon: COPPER_ORE, accent: '&8'}
+  blacksmith-gold:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [GOLD_ORE, DEEPSLATE_GOLD_ORE]
+    stages: [{target: 16, xp-reward: 180, target-description: 'Iškasti 16 aukso rūdų'}, {target: 32, xp-reward: 360, target-description: 'Iškasti 32 aukso rūdas'}, {target: 64, xp-reward: 720, target-description: 'Iškasti 64 aukso rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eAukso atsargos', description: '&7Iškask aukso rūdą kalvio dirbtuvei.', target: 'Iškasti 16 aukso rūdų', icon: GOLD_ORE, accent: '&8'}
+  blacksmith-diamond:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE]
+    stages: [{target: 8, xp-reward: 250, target-description: 'Iškasti 8 deimantų rūdas'}, {target: 16, xp-reward: 500, target-description: 'Iškasti 16 deimantų rūdų'}, {target: 32, xp-reward: 1000, target-description: 'Iškasti 32 deimantų rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eDeimantų lobis', description: '&7Iškask retas deimantų rūdas.', target: 'Iškasti 8 deimantų rūdas', icon: DIAMOND_ORE, accent: '&8'}
+  blacksmith-emerald:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [EMERALD_ORE, DEEPSLATE_EMERALD_ORE]
+    stages: [{target: 3, xp-reward: 300, target-description: 'Iškasti 3 smaragdų rūdas'}, {target: 6, xp-reward: 600, target-description: 'Iškasti 6 smaragdų rūdas'}, {target: 9, xp-reward: 900, target-description: 'Iškasti 9 smaragdų rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eSmaragdų lobis', description: '&7Iškask itin retas smaragdų rūdas.', target: 'Iškasti 3 smaragdų rūdas', icon: EMERALD_ORE, accent: '&8'}
+  blacksmith-cobblestone:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [STONE]
+    stages: [{target: 64, xp-reward: 80, target-description: 'Iškasti 64 stone'}, {target: 128, xp-reward: 160, target-description: 'Iškasti 128 stone'}, {target: 256, xp-reward: 320, target-description: 'Iškasti 256 stone'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eAkmens atsargos', description: '&7Iškask akmenį kalvio dirbtuvei.', target: 'Iškasti 64 stone', icon: STONE, accent: '&8'}
+  blacksmith-deepslate:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [DEEPSLATE]
+    stages: [{target: 64, xp-reward: 80, target-description: 'Iškasti 64 giliojo skalūno blokus'}, {target: 128, xp-reward: 160, target-description: 'Iškasti 128 giliojo skalūno blokus'}, {target: 256, xp-reward: 320, target-description: 'Iškasti 256 giliojo skalūno blokus'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eGiliojo skalūno atsargos', description: '&7Iškask giliojo skalūno kalvio dirbtuvei.', target: 'Iškasti 64 giliojo skalūno blokus', icon: DEEPSLATE, accent: '&8'}
+  blacksmith-lapis:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [LAPIS_ORE, DEEPSLATE_LAPIS_ORE]
+    stages: [{target: 32, xp-reward: 180, target-description: 'Iškasti 32 lapis lazuli rūdas'}, {target: 64, xp-reward: 360, target-description: 'Iškasti 64 lapis lazuli rūdas'}, {target: 128, xp-reward: 720, target-description: 'Iškasti 128 lapis lazuli rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eLapis atsargos', description: '&7Iškask lapis lazuli rūdą.', target: 'Iškasti 32 lapis lazuli rūdas', icon: LAPIS_ORE, accent: '&8'}
+  blacksmith-redstone:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [REDSTONE_ORE, DEEPSLATE_REDSTONE_ORE]
+    stages: [{target: 32, xp-reward: 180, target-description: 'Iškasti 32 redstone rūdas'}, {target: 64, xp-reward: 360, target-description: 'Iškasti 64 redstone rūdas'}, {target: 128, xp-reward: 720, target-description: 'Iškasti 128 redstone rūdas'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eRedstone atsargos', description: '&7Iškask redstone rūdą.', target: 'Iškasti 32 redstone rūdas', icon: REDSTONE_ORE, accent: '&8'}
+  blacksmith-granite:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [GRANITE]
+    stages: [{target: 16, xp-reward: 60, target-description: 'Iškasti 16 granito'}, {target: 32, xp-reward: 120, target-description: 'Iškasti 32 granito'}, {target: 64, xp-reward: 240, target-description: 'Iškasti 64 granito'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eGranito atsargos', description: '&7Iškask granito kalvio dirbtuvei.', target: 'Iškasti 16 granito', icon: GRANITE, accent: '&8'}
+  blacksmith-diorite:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [DIORITE]
+    stages: [{target: 16, xp-reward: 60, target-description: 'Iškasti 16 diorito'}, {target: 32, xp-reward: 120, target-description: 'Iškasti 32 diorito'}, {target: 64, xp-reward: 240, target-description: 'Iškasti 64 diorito'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eDiorito atsargos', description: '&7Iškask diorito kalvio dirbtuvei.', target: 'Iškasti 16 diorito', icon: DIORITE, accent: '&8'}
+  blacksmith-smelt-iron:
+    profession: blacksmith
+    type: SMELT_ITEM
+    materials: [IRON_INGOT]
+    stages: [{target: 32, xp-reward: 200, target-description: 'Išlydyti 32 geležies luitus'}, {target: 64, xp-reward: 400, target-description: 'Išlydyti 64 geležies luitus'}, {target: 128, xp-reward: 800, target-description: 'Išlydyti 128 geležies luitus'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eGeležies luitai', description: '&7Lydyk geležį ir paversk rūdą vertingais luitais.', target: 'Išlydyti 32 geležies luitus', icon: FURNACE, accent: '&8'}
+  blacksmith-smelt-gold:
+    profession: blacksmith
+    type: SMELT_ITEM
+    materials: [GOLD_INGOT]
+    stages: [{target: 16, xp-reward: 200, target-description: 'Išlydyti 16 aukso luitų'}, {target: 32, xp-reward: 400, target-description: 'Išlydyti 32 aukso luitus'}, {target: 64, xp-reward: 800, target-description: 'Išlydyti 64 aukso luitus'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eAukso luitai', description: '&7Išlydyk auksą ir papildyk savo vertingų luitų atsargas.', target: 'Išlydyti 16 aukso luitų', icon: FURNACE, accent: '&8'}
+  blacksmith-smelt-copper:
+    profession: blacksmith
+    type: SMELT_ITEM
+    materials: [COPPER_INGOT]
+    stages: [{target: 32, xp-reward: 200, target-description: 'Išlydyti 32 vario luitus'}, {target: 64, xp-reward: 400, target-description: 'Išlydyti 64 vario luitus'}, {target: 128, xp-reward: 800, target-description: 'Išlydyti 128 vario luitus'}]
+    commands: []
+    display: {name: '&8&lKalvio užduotis &8▪ &eVario luitai', description: '&7Lydyk varį ir tobulink savo kalvio amato įgūdžius.', target: 'Išlydyti 32 vario luitus', icon: FURNACE, accent: '&8'}
+  enchanter-apprentice:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    target: 20
+    xp-reward: 650
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eMokinio burtai', description: '&7Kaupk patirtį užburdamas savo pirmuosius daiktus.', target: 'Užburti 20 daiktų', icon: BOOK, accent: '&5'}
+  daily-enchanter-arcane-library:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    target: 50
+    xp-reward: 1200
+    commands: []
+    display: {name: '&5&lBūrėjo užduotis &8▪ &eArkaninė biblioteka', description: '&7Pripildyk savo magišką biblioteką užburtais daiktais.', target: 'Užburti 50 daiktų', icon: ENCHANTED_BOOK, accent: '&5'}
+daily-quests:
+  daily-farmer-wheat:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [WHEAT]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&a&lKasdienis questas &8✦ &eKviečių derlius', description: '&7Nuskink tik subrendusias kviečių kultūras.', target: 'Nuskinti 64 kviečius', icon: WHEAT, accent: '&a'}
+  daily-farmer-carrots:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [CARROTS]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&a&lKasdienis questas &8✦ &eMorkų lysvė', description: '&7Surink subrendusį morkų derlių iš savo lauko.', target: 'Nuskinti 64 morkas', icon: CARROT, accent: '&a'}
+  daily-farmer-pumpkins:
+    profession: farmer
+    type: HARVEST_CROP
+    materials: [PUMPKIN]
+    target: 32
+    xp-reward: 175
+    commands: []
+    display: {name: '&a&lKasdienis questas &8✦ &eMoliūgų derlius', description: '&7Surink prinokusius moliūgus iš savo ūkio.', target: 'Nuskinti 32 moliūgus', icon: PUMPKIN, accent: '&a'}
+  daily-blacksmith-iron-ore:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [IRON_ORE, DEEPSLATE_IRON_ORE]
+    target: 24
+    xp-reward: 175
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eGeležies gysla', description: '&7Iškask geležies rūdas kasykloje.', target: 'Iškasti 24 geležies rūdas', icon: IRON_ORE, accent: '&8'}
+  daily-blacksmith-coal:
+    profession: blacksmith
+    type: MINE_ORE
+    materials: [COAL_ORE, DEEPSLATE_COAL_ORE]
+    target: 48
+    xp-reward: 150
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eKuro atsargos', description: '&7Iškask anglies rūdas kalvio žaizdrui.', target: 'Iškasti 48 anglies rūdas', icon: COAL_ORE, accent: '&8'}
+  daily-blacksmith-smelt-iron:
+    profession: blacksmith
+    type: SMELT_ITEM
+    materials: [IRON_INGOT]
+    target: 32
+    xp-reward: 175
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eGeležies luitai', description: '&7Krosnyje išlydyk geležies rūdą į luitus.', target: 'Išlydyti 32 geležies luitus', icon: FURNACE, accent: '&8'}
+  daily-enchanter-enchant:
+    profession: enchanter
+    type: ENCHANT_ITEM
+    materials: [ENCHANT]
+    target: 8
+    xp-reward: 175
+    commands: []
+    display: {name: '&d&lKasdienis questas &8✦ &eMagiški daiktai', description: '&7Užburk daiktus prie užbūrimo stalo.', target: 'Užburti 8 daiktus', icon: ENCHANTING_TABLE, accent: '&d'}
+  daily-enchanter-potions:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [POTION]
+    target: 16
+    xp-reward: 175
+    commands: []
+    display: {name: '&d&lKasdienis questas &8✦ &ePotionų virimas', description: '&7Brewing stande išvirk paprastus potionus.', target: 'Išvirti 16 potionų', icon: BREWING_STAND, accent: '&d'}
+  daily-enchanter-splash-potions:
+    profession: alchemist
+    type: BREW_POTION
+    materials: [SPLASH_POTION]
+    target: 12
+    xp-reward: 200
+    commands: []
+    display: {name: '&d&lKasdienis questas &8✦ &eMetami potionai', description: '&7Brewing stande išvirk metamų potionų.', target: 'Išvirti 12 metamų potionų', icon: SPLASH_POTION, accent: '&d'}
+  daily-baker-bread:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [BREAD]
+    target: 32
+    xp-reward: 150
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eŠviežia duona', description: '&7Crafting lentelėje pagamink šviežios duonos.', target: 'Pagaminti 32 duonas', icon: BREAD, accent: '&6'}
+  daily-baker-cookies:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [COOKIE]
+    target: 64
+    xp-reward: 175
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eSausainių partija', description: '&7Crafting lentelėje pagamink sausainių.', target: 'Pagaminti 64 sausainius', icon: COOKIE, accent: '&6'}
+  daily-baker-pies:
+    profession: baker
+    type: CRAFT_ITEM
+    materials: [PUMPKIN_PIE]
+    target: 16
+    xp-reward: 200
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eMoliūgų pyragai', description: '&7Crafting lentelėje iškepk moliūgų pyragų.', target: 'Pagaminti 16 moliūgų pyragų', icon: PUMPKIN_PIE, accent: '&6'}
+  daily-merchant-emeralds:
+    profession: merchant
+    type: BUY_ITEM
+    materials: [EMERALD]
+    target: 16
+    xp-reward: 175
+    commands: []
+    display: {name: '&e&lKasdienis questas &8✦ &eSmaragdų prekyba', description: '&7Iš prekiautojų pasiimk smaragdus už savo prekes.', target: 'Surinkti 16 smaragdų', icon: EMERALD, accent: '&e'}
+  daily-merchant-redstone:
+    profession: merchant
+    type: BUY_ITEM
+    materials: [REDSTONE]
+    target: 32
+    xp-reward: 175
+    commands: []
+    display: {name: '&e&lKasdienis questas &8✦ &eRedstone atsargos', description: '&7Prekiaudamas surink redstone dulkių.', target: 'Surinkti 32 redstone dulkių', icon: REDSTONE, accent: '&e'}
+  daily-merchant-ender-pearls:
+    profession: merchant
+    type: BUY_ITEM
+    materials: [ENDER_PEARL]
+    target: 12
+    xp-reward: 200
+    commands: []
+    display: {name: '&e&lKasdienis questas &8✦ &eKeliautojų prekės', description: '&7Prekiaudamas surink ender perlus.', target: 'Surinkti 12 ender perlų', icon: ENDER_PEARL, accent: '&e'}
+weekly-quests: {}
+daily-quests-v2:
+  daily-oak-logs:
+    type: BREAK_BLOCK
+    materials: [OAK_LOG, BIRCH_LOG, SPRUCE_LOG, JUNGLE_LOG, ACACIA_LOG, DARK_OAK_LOG]
+    target: 48
+    xp-reward: 150
+    commands: []
+    display: {name: '&2&lKasdienis questas &8✦ &eMiško takas', description: '&7Surink rąstų savo būsimai kelionei.', target: 'Nulaužti 48 medžių rąstus', icon: OAK_LOG, accent: '&2'}
+  daily-sand:
+    type: BREAK_BLOCK
+    materials: [SAND, RED_SAND]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&e&lKasdienis questas &8✦ &eSmėlio siunta', description: '&7Surink smėlio statyboms ir lydymui.', target: 'Nulaužti 64 smėlio blokus', icon: SAND, accent: '&e'}
+  daily-dirt:
+    type: BREAK_BLOCK
+    materials: [DIRT, GRASS_BLOCK, COARSE_DIRT, ROOTED_DIRT]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eŽemės darbai', description: '&7Paruošk vietą savo naujai bazei.', target: 'Nulaužti 64 žemės blokus', icon: DIRT, accent: '&6'}
+  daily-gravel:
+    type: BREAK_BLOCK
+    materials: [GRAVEL]
+    target: 48
+    xp-reward: 175
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eŽvyro kelias', description: '&7Surink žvyro kaimo keliams nutiesti.', target: 'Nulaužti 48 žvyro blokus', icon: GRAVEL, accent: '&8'}
+  daily-clay:
+    type: BREAK_BLOCK
+    materials: [CLAY]
+    target: 32
+    xp-reward: 200
+    commands: []
+    display: {name: '&9&lKasdienis questas &8✦ &eUpės lobis', description: '&7Prie upės ar ežero surask ir surink molio.', target: 'Nulaužti 32 molio blokus', icon: CLAY, accent: '&9'}
+  daily-leaves:
+    type: BREAK_BLOCK
+    materials: [OAK_LEAVES, BIRCH_LEAVES, SPRUCE_LEAVES, JUNGLE_LEAVES, ACACIA_LEAVES, DARK_OAK_LEAVES]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&a&lKasdienis questas &8✦ &eMiško tvarkymas', description: '&7Išvalyk medžių lapus ir praretink mišką.', target: 'Nulaužti 64 lapų blokus', icon: OAK_LEAVES, accent: '&a'}
+  daily-torches:
+    type: PLACE_BLOCK
+    materials: [TORCH]
+    target: 32
+    xp-reward: 150
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eŠviesus kelias', description: '&7Apšviesk savo kelią ir apsaugok jį nuo monstrų.', target: 'Pastatyti 32 fakelus', icon: TORCH, accent: '&6'}
+  daily-plank-floor:
+    type: PLACE_BLOCK
+    materials: [OAK_PLANKS, BIRCH_PLANKS, SPRUCE_PLANKS, JUNGLE_PLANKS, ACACIA_PLANKS, DARK_OAK_PLANKS]
+    target: 64
+    xp-reward: 175
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eMedinės grindys', description: '&7Įrenk jaukias grindis savo namui.', target: 'Pastatyti 64 medines lentas', icon: OAK_PLANKS, accent: '&6'}
+  daily-dirt-path:
+    type: PLACE_BLOCK
+    materials: [DIRT, COARSE_DIRT, ROOTED_DIRT]
+    target: 48
+    xp-reward: 150
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eStovyklos vieta', description: '&7Paruošk lygią vietą stovyklai ar sodui.', target: 'Pastatyti 48 žemės blokus', icon: DIRT, accent: '&6'}
+  daily-sandcastle:
+    type: PLACE_BLOCK
+    materials: [SAND, RED_SAND]
+    target: 48
+    xp-reward: 175
+    commands: []
+    display: {name: '&e&lKasdienis questas &8✦ &ePajūrio statinys', description: '&7Prie vandens pastatyk smėlio konstrukciją.', target: 'Pastatyti 48 smėlio blokus', icon: SAND, accent: '&e'}
+  daily-craft-torches:
+    type: CRAFT_ITEM
+    materials: [TORCH]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&e&lKasdienis questas &8✦ &eFakelų atsargos', description: '&7Crafting lentelėje paruošk fakelų kelionei.', target: 'Pagaminti 64 fakelus', icon: TORCH, accent: '&e'}
+  daily-craft-chests:
+    type: CRAFT_ITEM
+    materials: [CHEST]
+    target: 12
+    xp-reward: 175
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eSandėlio plėtra', description: '&7Crafting lentelėje pagamink skrynias savo radiniams.', target: 'Pagaminti 12 skrynių', icon: CHEST, accent: '&6'}
+  daily-craft-ladders:
+    type: CRAFT_ITEM
+    materials: [LADDER]
+    target: 48
+    xp-reward: 150
+    commands: []
+    display: {name: '&b&lKasdienis questas &8✦ &eKopėčių rinkinys', description: '&7Crafting lentelėje pagamink kopėčių aukštoms vietoms.', target: 'Pagaminti 48 kopėčias', icon: LADDER, accent: '&b'}
+  daily-craft-sticks:
+    type: CRAFT_ITEM
+    materials: [STICK]
+    target: 64
+    xp-reward: 150
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eĮrankių ruošiniai', description: '&7Crafting lentelėje paruošk medžiagų įrankiams.', target: 'Pagaminti 64 pagaliukus', icon: STICK, accent: '&6'}
+  daily-craft-bowls:
+    type: CRAFT_ITEM
+    materials: [BOWL]
+    target: 24
+    xp-reward: 150
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eKelionės indai', description: '&7Crafting lentelėje pagamink dubenėlių maistui.', target: 'Pagaminti 24 dubenėlius', icon: BOWL, accent: '&6'}
+  daily-craft-paper:
+    type: CRAFT_ITEM
+    materials: [PAPER]
+    target: 24
+    xp-reward: 175
+    commands: []
+    display: {name: '&f&lKasdienis questas &8✦ &eKartografo užrašai', description: '&7Crafting lentelėje pagamink popieriaus savo užrašams.', target: 'Pagaminti 24 popieriaus lapus', icon: PAPER, accent: '&f'}
+  daily-smelt-glass:
+    type: SMELT_ITEM
+    materials: [GLASS]
+    target: 32
+    xp-reward: 200
+    commands: []
+    display: {name: '&b&lKasdienis questas &8✦ &eLangų dirbtuvės', description: '&7Krosnyje išlydyk smėlį į stiklą savo namui.', target: 'Išlydyti 32 stiklo blokus', icon: GLASS, accent: '&b'}
+  daily-smelt-bricks:
+    type: SMELT_ITEM
+    materials: [BRICK]
+    target: 32
+    xp-reward: 200
+    commands: []
+    display: {name: '&c&lKasdienis questas &8✦ &ePlytų gamyba', description: '&7Krosnyje išlydyk molį į plytas statyboms.', target: 'Išlydyti 32 plytas', icon: BRICK, accent: '&c'}
+  daily-smelt-charcoal:
+    type: SMELT_ITEM
+    materials: [CHARCOAL]
+    target: 16
+    xp-reward: 175
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eMiško kuras', description: '&7Krosnyje pagamink medžio anglies fakelams.', target: 'Išlydyti 16 medžio anglių', icon: CHARCOAL, accent: '&8'}
+  daily-stone:
+    type: BREAK_BLOCK
+    materials: [STONE, GRANITE, DIORITE, ANDESITE]
+    target: 96
+    xp-reward: 200
+    commands: []
+    display: {name: '&7&lKasdienis questas &8✦ &eAkmens ekspedicija', description: '&7Leiskis po žeme ir surink akmens savo būsimoms statyboms.', target: 'Nulaužti 96 akmens blokus', icon: STONE, accent: '&7'}
+  daily-flowers:
+    type: BREAK_BLOCK
+    materials: [DANDELION, POPPY, BLUE_ORCHID, ALLIUM, AZURE_BLUET, RED_TULIP, ORANGE_TULIP, WHITE_TULIP, PINK_TULIP, OXEYE_DAISY]
+    target: 24
+    xp-reward: 175
+    commands: []
+    display: {name: '&d&lKasdienis questas &8✦ &eLauko puokštė', description: '&7Ištirk pievas ir surink spalvingų gėlių puokštei.', target: 'Nulaužti 24 gėles', icon: POPPY, accent: '&d'}
+  daily-mushrooms:
+    type: BREAK_BLOCK
+    materials: [BROWN_MUSHROOM, RED_MUSHROOM]
+    target: 16
+    xp-reward: 175
+    commands: []
+    display: {name: '&c&lKasdienis questas &8✦ &eMiško gardumynai', description: '&7Miške surask grybų gardžiam troškiniui.', target: 'Surinkti 16 grybų', icon: RED_MUSHROOM, accent: '&c'}
+  daily-cobblestone-wall:
+    type: PLACE_BLOCK
+    materials: [COBBLESTONE]
+    target: 64
+    xp-reward: 175
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eTvirta siena', description: '&7Pastatyk akmeninę sieną ir sustiprink savo bazę.', target: 'Pastatyti 64 akmenukų blokus', icon: COBBLESTONE, accent: '&8'}
+  daily-glass-windows:
+    type: PLACE_BLOCK
+    materials: [GLASS, GLASS_PANE]
+    target: 32
+    xp-reward: 200
+    commands: []
+    display: {name: '&b&lKasdienis questas &8✦ &eŠviesūs langai', description: '&7Įstatyk langus, kad tavo namuose būtų daugiau šviesos.', target: 'Pastatyti 32 stiklo blokus arba plokštes', icon: GLASS_PANE, accent: '&b'}
+  daily-fence:
+    type: PLACE_BLOCK
+    materials: [OAK_FENCE, BIRCH_FENCE, SPRUCE_FENCE, JUNGLE_FENCE, ACACIA_FENCE, DARK_OAK_FENCE]
+    target: 32
+    xp-reward: 200
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eSaugus aptvaras', description: '&7Pastatyk aptvarą gyvūnams arba apsaugok savo teritoriją.', target: 'Pastatyti 32 tvoras', icon: OAK_FENCE, accent: '&6'}
+  daily-craft-tables:
+    type: CRAFT_ITEM
+    materials: [CRAFTING_TABLE]
+    target: 8
+    xp-reward: 175
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eAmatininko kampelis', description: '&7Crafting lentelėje pagamink darbastalių savo dirbtuvėms.', target: 'Pagaminti 8 darbastalius', icon: CRAFTING_TABLE, accent: '&6'}
+  daily-craft-furnaces:
+    type: CRAFT_ITEM
+    materials: [FURNACE]
+    target: 8
+    xp-reward: 200
+    commands: []
+    display: {name: '&8&lKasdienis questas &8✦ &eKrosnių meistras', description: '&7Crafting lentelėje paruošk krosnių maistui ir rūdoms lydyti.', target: 'Pagaminti 8 krosnis', icon: FURNACE, accent: '&8'}
+  daily-craft-glass-panes:
+    type: CRAFT_ITEM
+    materials: [GLASS_PANE]
+    target: 32
+    xp-reward: 175
+    commands: []
+    display: {name: '&b&lKasdienis questas &8✦ &eLangų rėmai', description: '&7Crafting lentelėje pagamink stiklo plokščių savo namui.', target: 'Pagaminti 32 stiklo plokštes', icon: GLASS_PANE, accent: '&b'}
+  daily-craft-fences:
+    type: CRAFT_ITEM
+    materials: [OAK_FENCE, BIRCH_FENCE, SPRUCE_FENCE, JUNGLE_FENCE, ACACIA_FENCE, DARK_OAK_FENCE]
+    target: 32
+    xp-reward: 175
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eTvorų ruošinys', description: '&7Crafting lentelėje pagamink tvorų savo ūkiui ar bazei.', target: 'Pagaminti 32 tvoras', icon: OAK_FENCE, accent: '&6'}
+  daily-smelt-stone:
+    type: SMELT_ITEM
+    materials: [STONE]
+    target: 32
+    xp-reward: 200
+    commands: []
+    display: {name: '&7&lKasdienis questas &8✦ &eGlotnus akmuo', description: '&7Krosnyje išlydyk akmenukus į akmenį statybų projektams.', target: 'Išlydyti 32 akmens blokus', icon: STONE, accent: '&7'}
+  daily-smelt-chicken:
+    type: SMELT_ITEM
+    materials: [COOKED_CHICKEN]
+    target: 16
+    xp-reward: 175
+    commands: []
+    display: {name: '&6&lKasdienis questas &8✦ &eKelionės pietūs', description: '&7Krosnyje iškepk vištienos atsargų ilgai kelionei.', target: 'Iškepti 16 keptos vištienos', icon: COOKED_CHICKEN, accent: '&6'}
+  daily-smelt-pork:
+    type: SMELT_ITEM
+    materials: [COOKED_PORKCHOP]
+    target: 16
+    xp-reward: 175
+    commands: []
+    display: {name: '&c&lKasdienis questas &8✦ &eStovyklos vakarienė', description: '&7Krosnyje iškepk kiaulienos savo kelionės atsargoms.', target: 'Iškepti 16 keptos kiaulienos', icon: COOKED_PORKCHOP, accent: '&c'}

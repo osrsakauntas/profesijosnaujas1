@@ -1,0 +1,222 @@
+enabled: true
+level-names:
+  1: Pradedantysis
+  2: Mokinys
+  3: Samdinys
+  4: Ekspertas
+  5: Meistras
+merchant-level-required:
+  1: 1
+  2: 10
+  3: 20
+  4: 30
+  5: 40
+messages:
+  gui-title: '&d%level% &f%name% &8• &7XP &f%xp%&8/&f%next%'
+  offer-level-required: '&d🔒 &7Šiam &f%offer_level% &7lygio pasiūlymui reikia Prekeivio &f%required% &7lygio. Tavo lygis: &f%current%&7.'
+  level-up: '&d✦ &7Villageris pasiekė &f%level% &7lygį &8— &f%name%&7! Uždaryk ir vėl atidaryk prekybą: atsirado naujų pasiūlymų.'
+xp:
+  small: 2
+  medium: 5
+  expensive: 10
+  special: 15
+  medium-min-value: 4.0
+  expensive-min-value: 12.0
+values:
+  EMERALD: 1.0
+  DIAMOND: 6.0
+  IRON_INGOT: 0.25
+  GOLD_INGOT: 1.0
+  COPPER_INGOT: 0.1
+  COAL: 0.07
+  WHEAT: 0.05
+  CARROT: 0.05
+  POTATO: 0.05
+  BEETROOT: 0.05
+  PUMPKIN: 0.17
+  MELON: 0.25
+  BOOK: 0.5
+  ENCHANTED_BOOK: 2.0
+  BOOKSHELF: 2.0
+  BOW: 2.0
+  CROSSBOW: 3.0
+  FISHING_ROD: 2.0
+  SHIELD: 3.0
+  DIAMOND_AXE: 18.0
+  DIAMOND_PICKAXE: 18.0
+  DIAMOND_HOE: 12.0
+  DIAMOND_SWORD: 12.0
+  DIAMOND_SHOVEL: 6.0
+  DIAMOND_HELMET: 30.0
+  DIAMOND_CHESTPLATE: 48.0
+  DIAMOND_LEGGINGS: 42.0
+  DIAMOND_BOOTS: 24.0
+  ENDER_PEARL: 3.0
+  EXPERIENCE_BOTTLE: 3.0
+  NAME_TAG: 12.0
+  SADDLE: 8.0
+  NAUTILUS_SHELL: 8.0
+offers:
+  FARMER:
+    wheat: {level: 1, cost: ['WHEAT:20'], result: 'EMERALD:1', uses: 16}
+    bread: {level: 1, cost: ['EMERALD:1'], result: 'BREAD:4', uses: 16}
+    carrots: {level: 2, cost: ['CARROT:22'], result: 'EMERALD:1', uses: 16}
+    potatoes: {level: 2, cost: ['POTATO:26'], result: 'EMERALD:1', uses: 16}
+    apples: {level: 2, cost: ['EMERALD:2'], result: 'APPLE:8', uses: 16}
+    pumpkins: {level: 3, cost: ['PUMPKIN:6'], result: 'EMERALD:1', uses: 12}
+    pie: {level: 3, cost: ['EMERALD:4'], result: 'PUMPKIN_PIE:6', uses: 12}
+    melons: {level: 4, cost: ['MELON:4'], result: 'EMERALD:1', uses: 12}
+    cake: {level: 4, cost: ['EMERALD:4'], result: 'CAKE:1', uses: 8}
+    golden_carrots: {level: 5, cost: ['EMERALD:8'], result: 'GOLDEN_CARROT:8', uses: 8}
+    master_hoe:
+      level: 5
+      cost: ['EMERALD:32', 'DIAMOND_HOE:1']
+      result: 'DIAMOND_HOE:1'
+      name: '&6Žemvaldžio kaplys'
+      lore: ['&7Ūkininko meistro specialus pasiūlymas.']
+      enchants: {EFFICIENCY: 5, UNBREAKING: 3, FORTUNE: 3}
+      special: true
+      uses: 2
+  ARMORER:
+    coal: {level: 1, cost: ['COAL:15'], result: 'EMERALD:1', uses: 16}
+    helmet: {level: 1, cost: ['EMERALD:4'], result: 'IRON_HELMET:1', uses: 12}
+    iron: {level: 2, cost: ['IRON_INGOT:4'], result: 'EMERALD:1', uses: 12}
+    chestplate: {level: 2, cost: ['EMERALD:9'], result: 'IRON_CHESTPLATE:1', uses: 12}
+    shield: {level: 3, cost: ['EMERALD:5'], result: 'SHIELD:1', uses: 12}
+    leggings: {level: 3, cost: ['EMERALD:8'], result: 'IRON_LEGGINGS:1', uses: 12}
+    diamond_boots: {level: 4, cost: ['EMERALD:24'], result: 'DIAMOND_BOOTS:1', enchants: {PROTECTION: 3}, uses: 4}
+    diamond_helmet: {level: 4, cost: ['EMERALD:30'], result: 'DIAMOND_HELMET:1', enchants: {PROTECTION: 3}, uses: 4}
+    diamond_leggings: {level: 5, cost: ['EMERALD:42'], result: 'DIAMOND_LEGGINGS:1', enchants: {PROTECTION: 4}, uses: 4}
+    master_armor: {level: 5, cost: ['EMERALD:48', 'DIAMOND_CHESTPLATE:1'], result: 'DIAMOND_CHESTPLATE:1', name: '&6Meistro šarvai', enchants: {PROTECTION: 4, UNBREAKING: 3}, special: true, uses: 2}
+  BUTCHER:
+    chicken: {level: 1, cost: ['CHICKEN:14'], result: 'EMERALD:1', uses: 16}
+    cooked_chicken: {level: 1, cost: ['EMERALD:1'], result: 'COOKED_CHICKEN:6', uses: 16}
+    pork: {level: 2, cost: ['PORKCHOP:12'], result: 'EMERALD:1', uses: 16}
+    cooked_pork: {level: 2, cost: ['EMERALD:2'], result: 'COOKED_PORKCHOP:10', uses: 16}
+    beef: {level: 3, cost: ['BEEF:10'], result: 'EMERALD:1', uses: 12}
+    steak: {level: 3, cost: ['EMERALD:4'], result: 'COOKED_BEEF:16', uses: 12}
+    rabbit: {level: 4, cost: ['RABBIT:8'], result: 'EMERALD:1', uses: 12}
+    stew: {level: 4, cost: ['EMERALD:5'], result: 'RABBIT_STEW:1', uses: 8}
+    feast: {level: 5, cost: ['EMERALD:12'], result: 'COOKED_BEEF:48', uses: 6}
+    master_blade: {level: 5, cost: ['EMERALD:32', 'DIAMOND_SWORD:1'], result: 'DIAMOND_SWORD:1', name: '&6Meistro mėsininko peilis', enchants: {LOOTING: 3, UNBREAKING: 3}, special: true, uses: 2}
+  CARTOGRAPHER:
+    paper: {level: 1, cost: ['PAPER:24'], result: 'EMERALD:1', uses: 16}
+    map: {level: 1, cost: ['EMERALD:3'], result: 'MAP:1', uses: 12}
+    glass: {level: 2, cost: ['GLASS_PANE:16'], result: 'EMERALD:1', uses: 16}
+    compass: {level: 2, cost: ['EMERALD:4'], result: 'COMPASS:1', uses: 12}
+    maps: {level: 3, cost: ['EMERALD:5'], result: 'MAP:4', uses: 12}
+    spyglass: {level: 3, cost: ['EMERALD:6'], result: 'SPYGLASS:1', uses: 8}
+    frames: {level: 4, cost: ['EMERALD:6'], result: 'GLOW_ITEM_FRAME:4', uses: 8}
+    banner: {level: 4, cost: ['EMERALD:8'], result: 'GLOBE_BANNER_PATTERN:1', uses: 6}
+    lodestone: {level: 5, cost: ['EMERALD:48'], result: 'LODESTONE:1', uses: 2}
+    master_compass: {level: 5, cost: ['EMERALD:24'], result: 'RECOVERY_COMPASS:1', name: '&6Meistro kelrodis', lore: ['&7Rodo paskutinę tavo žūties vietą.'], special: true, uses: 2}
+  CLERIC:
+    flesh: {level: 1, cost: ['ROTTEN_FLESH:32'], result: 'EMERALD:1', uses: 16}
+    redstone: {level: 1, cost: ['EMERALD:1'], result: 'REDSTONE:4', uses: 16}
+    gold: {level: 2, cost: ['GOLD_INGOT:3'], result: 'EMERALD:1', uses: 12}
+    lapis: {level: 2, cost: ['EMERALD:2'], result: 'LAPIS_LAZULI:8', uses: 16}
+    glowstone: {level: 3, cost: ['EMERALD:4'], result: 'GLOWSTONE:4', uses: 12}
+    pearls: {level: 3, cost: ['EMERALD:6'], result: 'ENDER_PEARL:2', uses: 12}
+    bottles: {level: 4, cost: ['EMERALD:12'], result: 'EXPERIENCE_BOTTLE:4', uses: 8}
+    blaze: {level: 4, cost: ['EMERALD:8'], result: 'BLAZE_POWDER:4', uses: 8}
+    tears: {level: 5, cost: ['EMERALD:24'], result: 'GHAST_TEAR:2', uses: 4}
+    master_tome: {level: 5, cost: ['EMERALD:48', 'BOOK:1'], result: 'ENCHANTED_BOOK:1', name: '&6Šventiko meistro tomas', enchants: {MENDING: 1}, special: true, uses: 2}
+  FISHERMAN:
+    string: {level: 1, cost: ['STRING:20'], result: 'EMERALD:1', uses: 16}
+    cod: {level: 1, cost: ['EMERALD:1'], result: 'COOKED_COD:6', uses: 16}
+    raw_cod: {level: 2, cost: ['COD:15'], result: 'EMERALD:1', uses: 16}
+    salmon: {level: 2, cost: ['EMERALD:3'], result: 'COOKED_SALMON:12', uses: 16}
+    rod: {level: 3, cost: ['EMERALD:8'], result: 'FISHING_ROD:1', enchants: {LURE: 2}, uses: 8}
+    bucket: {level: 3, cost: ['EMERALD:6'], result: 'COD_BUCKET:1', uses: 8}
+    shell: {level: 4, cost: ['EMERALD:12'], result: 'NAUTILUS_SHELL:1', uses: 6}
+    tropical: {level: 4, cost: ['EMERALD:10'], result: 'TROPICAL_FISH_BUCKET:1', uses: 6}
+    name_tag: {level: 5, cost: ['EMERALD:16'], result: 'NAME_TAG:1', uses: 6}
+    master_rod: {level: 5, cost: ['EMERALD:32', 'FISHING_ROD:1'], result: 'FISHING_ROD:1', name: '&6Gelmėno meškerė', enchants: {LUCK_OF_THE_SEA: 3, LURE: 3, UNBREAKING: 3}, special: true, uses: 2}
+  FLETCHER:
+    sticks: {level: 1, cost: ['STICK:32'], result: 'EMERALD:1', uses: 16}
+    arrows: {level: 1, cost: ['EMERALD:1'], result: 'ARROW:16', uses: 16}
+    flint: {level: 2, cost: ['FLINT:26'], result: 'EMERALD:1', uses: 16}
+    bow: {level: 2, cost: ['EMERALD:4'], result: 'BOW:1', uses: 12}
+    crossbow: {level: 3, cost: ['EMERALD:8'], result: 'CROSSBOW:1', uses: 8}
+    spectral: {level: 3, cost: ['EMERALD:4'], result: 'SPECTRAL_ARROW:16', uses: 12}
+    enchanted_bow: {level: 4, cost: ['EMERALD:20'], result: 'BOW:1', enchants: {POWER: 4}, uses: 6}
+    enchanted_crossbow: {level: 4, cost: ['EMERALD:24'], result: 'CROSSBOW:1', enchants: {QUICK_CHARGE: 3}, uses: 6}
+    master_bow: {level: 5, cost: ['EMERALD:40', 'BOW:1'], result: 'BOW:1', name: '&6Taikliojo meistro lankas', enchants: {POWER: 5, INFINITY: 1, UNBREAKING: 3}, special: true, uses: 2}
+    master_crossbow: {level: 5, cost: ['EMERALD:40', 'CROSSBOW:1'], result: 'CROSSBOW:1', name: '&6Meistro arbaletas', enchants: {MULTISHOT: 1, QUICK_CHARGE: 3, UNBREAKING: 3}, special: true, uses: 2}
+  LEATHERWORKER:
+    leather: {level: 1, cost: ['LEATHER:6'], result: 'EMERALD:1', uses: 16}
+    cap: {level: 1, cost: ['EMERALD:2'], result: 'LEATHER_HELMET:1', uses: 12}
+    hide: {level: 2, cost: ['RABBIT_HIDE:9'], result: 'EMERALD:1', uses: 16}
+    tunic: {level: 2, cost: ['EMERALD:4'], result: 'LEATHER_CHESTPLATE:1', uses: 12}
+    leggings: {level: 3, cost: ['EMERALD:4'], result: 'LEATHER_LEGGINGS:1', enchants: {PROTECTION: 2}, uses: 8}
+    boots: {level: 3, cost: ['EMERALD:4'], result: 'LEATHER_BOOTS:1', enchants: {FEATHER_FALLING: 2}, uses: 8}
+    horse: {level: 4, cost: ['EMERALD:8'], result: 'LEATHER_HORSE_ARMOR:1', uses: 8}
+    saddle: {level: 4, cost: ['EMERALD:12'], result: 'SADDLE:1', uses: 6}
+    tags: {level: 5, cost: ['EMERALD:16'], result: 'NAME_TAG:1', uses: 6}
+    master_boots: {level: 5, cost: ['EMERALD:24', 'LEATHER_BOOTS:1'], result: 'LEATHER_BOOTS:1', name: '&6Meistro keliautojo batai', enchants: {PROTECTION: 4, FEATHER_FALLING: 4, UNBREAKING: 3}, special: true, uses: 2}
+  LIBRARIAN:
+    paper: {level: 1, cost: ['PAPER:24'], result: 'EMERALD:1', uses: 16}
+    bookshelf: {level: 1, cost: ['EMERALD:6'], result: 'BOOKSHELF:1', uses: 12}
+    books: {level: 2, cost: ['BOOK:4'], result: 'EMERALD:1', uses: 16}
+    lantern: {level: 2, cost: ['EMERALD:2'], result: 'LANTERN:4', uses: 12}
+    efficiency: {level: 3, cost: ['EMERALD:16', 'BOOK:1'], result: 'ENCHANTED_BOOK:1', enchants: {EFFICIENCY: 3}, uses: 6}
+    sharpness: {level: 3, cost: ['EMERALD:16', 'BOOK:1'], result: 'ENCHANTED_BOOK:1', enchants: {SHARPNESS: 3}, uses: 6}
+    protection: {level: 4, cost: ['EMERALD:28', 'BOOK:1'], result: 'ENCHANTED_BOOK:1', enchants: {PROTECTION: 4}, uses: 4}
+    unbreaking: {level: 4, cost: ['EMERALD:24', 'BOOK:1'], result: 'ENCHANTED_BOOK:1', enchants: {UNBREAKING: 3}, uses: 4}
+    mending: {level: 5, cost: ['EMERALD:40', 'BOOK:1'], result: 'ENCHANTED_BOOK:1', enchants: {MENDING: 1}, uses: 3}
+    master_tome:
+      level: 5
+      cost: ['EMERALD:64', 'BOOK:1']
+      result: 'ENCHANTED_BOOK:1'
+      name: '&6Užburta knyga: Efektyvumas V + Patvarumas III'
+      lore:
+        - '&7Efektyvumas V — greitesnis blokų kasimas.'
+        - '&7Patvarumas III — įrankis lėčiau dėvisi.'
+        - '&ePriekale sujunk knygą su tinkamu įrankiu.'
+      enchants: {EFFICIENCY: 5, UNBREAKING: 3}
+      special: true
+      uses: 2
+  MASON:
+    clay: {level: 1, cost: ['CLAY_BALL:10'], result: 'EMERALD:1', uses: 16}
+    bricks: {level: 1, cost: ['EMERALD:1'], result: 'BRICK:10', uses: 16}
+    stone: {level: 2, cost: ['STONE:20'], result: 'EMERALD:1', uses: 16}
+    stone_bricks: {level: 2, cost: ['EMERALD:2'], result: 'STONE_BRICKS:32', uses: 16}
+    terracotta: {level: 3, cost: ['EMERALD:4'], result: 'TERRACOTTA:24', uses: 12}
+    quartz: {level: 3, cost: ['EMERALD:5'], result: 'QUARTZ_BLOCK:8', uses: 12}
+    quartz_pillar: {level: 4, cost: ['EMERALD:8'], result: 'QUARTZ_PILLAR:16', uses: 8}
+    lantern: {level: 4, cost: ['EMERALD:12'], result: 'SEA_LANTERN:4', uses: 8}
+    chiseled_quartz: {level: 5, cost: ['EMERALD:16'], result: 'CHISELED_QUARTZ_BLOCK:32', uses: 6}
+    master_chisel: {level: 5, cost: ['EMERALD:32', 'DIAMOND_PICKAXE:1'], result: 'DIAMOND_PICKAXE:1', name: '&6Mūrininko meistro kirtiklis', enchants: {EFFICIENCY: 5, SILK_TOUCH: 1, UNBREAKING: 3}, special: true, uses: 2}
+  SHEPHERD:
+    wool: {level: 1, cost: ['WHITE_WOOL:18'], result: 'EMERALD:1', uses: 16}
+    shears: {level: 1, cost: ['EMERALD:2'], result: 'SHEARS:1', uses: 12}
+    carpet: {level: 2, cost: ['EMERALD:2'], result: 'WHITE_CARPET:24', uses: 16}
+    bed: {level: 2, cost: ['EMERALD:4'], result: 'WHITE_BED:1', uses: 12}
+    blue_wool: {level: 3, cost: ['EMERALD:4'], result: 'BLUE_WOOL:24', uses: 12}
+    red_wool: {level: 3, cost: ['EMERALD:4'], result: 'RED_WOOL:24', uses: 12}
+    banner: {level: 4, cost: ['EMERALD:8'], result: 'WHITE_BANNER:4', uses: 8}
+    painting: {level: 4, cost: ['EMERALD:6'], result: 'PAINTING:8', uses: 8}
+    gold_wool: {level: 5, cost: ['EMERALD:12'], result: 'YELLOW_WOOL:64', uses: 6}
+    master_shears: {level: 5, cost: ['EMERALD:24', 'SHEARS:1'], result: 'SHEARS:1', name: '&6Piemens meistro žirklės', enchants: {EFFICIENCY: 5, UNBREAKING: 3}, special: true, uses: 2}
+  TOOLSMITH:
+    coal: {level: 1, cost: ['COAL:15'], result: 'EMERALD:1', uses: 16}
+    stone_pickaxe: {level: 1, cost: ['EMERALD:1'], result: 'STONE_PICKAXE:1', uses: 12}
+    iron: {level: 2, cost: ['IRON_INGOT:4'], result: 'EMERALD:1', uses: 12}
+    iron_pickaxe: {level: 2, cost: ['EMERALD:6'], result: 'IRON_PICKAXE:1', uses: 12}
+    iron_axe: {level: 3, cost: ['EMERALD:8'], result: 'IRON_AXE:1', enchants: {EFFICIENCY: 2}, uses: 8}
+    iron_shovel: {level: 3, cost: ['EMERALD:5'], result: 'IRON_SHOVEL:1', enchants: {EFFICIENCY: 2}, uses: 8}
+    diamond_pickaxe: {level: 4, cost: ['EMERALD:24'], result: 'DIAMOND_PICKAXE:1', enchants: {EFFICIENCY: 3}, uses: 6}
+    diamond_axe: {level: 4, cost: ['EMERALD:24'], result: 'DIAMOND_AXE:1', enchants: {EFFICIENCY: 3}, uses: 6}
+    diamond_shovel: {level: 5, cost: ['EMERALD:18'], result: 'DIAMOND_SHOVEL:1', enchants: {EFFICIENCY: 4}, uses: 4}
+    master_pickaxe: {level: 5, cost: ['EMERALD:48', 'DIAMOND_PICKAXE:1'], result: 'DIAMOND_PICKAXE:1', name: '&6Kalvio meistro kirtiklis', enchants: {EFFICIENCY: 5, FORTUNE: 3, UNBREAKING: 3}, special: true, uses: 2}
+  WEAPONSMITH:
+    coal: {level: 1, cost: ['COAL:15'], result: 'EMERALD:1', uses: 16}
+    stone_axe: {level: 1, cost: ['EMERALD:2'], result: 'STONE_AXE:1', uses: 12}
+    iron: {level: 2, cost: ['IRON_INGOT:4'], result: 'EMERALD:1', uses: 12}
+    iron_sword: {level: 2, cost: ['EMERALD:7'], result: 'IRON_SWORD:1', uses: 12}
+    axe: {level: 3, cost: ['EMERALD:10'], result: 'IRON_AXE:1', enchants: {SHARPNESS: 2}, uses: 8}
+    sword: {level: 3, cost: ['EMERALD:10'], result: 'IRON_SWORD:1', enchants: {SHARPNESS: 3}, uses: 8}
+    diamond_sword: {level: 4, cost: ['EMERALD:24'], result: 'DIAMOND_SWORD:1', enchants: {SHARPNESS: 4}, uses: 6}
+    diamond_axe: {level: 4, cost: ['EMERALD:28'], result: 'DIAMOND_AXE:1', enchants: {SHARPNESS: 4}, uses: 6}
+    looting_sword: {level: 5, cost: ['EMERALD:40'], result: 'DIAMOND_SWORD:1', enchants: {LOOTING: 3, UNBREAKING: 3}, uses: 4}
+    master_sword: {level: 5, cost: ['EMERALD:48', 'DIAMOND_SWORD:1'], result: 'DIAMOND_SWORD:1', name: '&6Ginklininko meistro kalavijas', enchants: {SHARPNESS: 5, LOOTING: 3, UNBREAKING: 3}, special: true, uses: 2}
